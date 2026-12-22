@@ -304,53 +304,61 @@ input[type=color]::-moz-color-swatch{border:1px solid #0002;border-radius:10px}
 @media(max-width:840px){#tabList{max-width:52vw}#tabList button{font-size:12px;padding:7px 5px}#legend{display:none}}
 @media(max-width:670px){header{padding:0 10px 52px}.brand span{display:block}#tabList{max-width:100%}#tabList button{padding:6px 5px;font-size:12px;min-height:36px}#rename{display:none}#tabList span{max-width:14ch}#familyMode{font-size:12px}#familyMode .i,#goHome .i{display:none}#goHome{font-size:12px;padding:6px}#hint{font-size:13px}}
 @media(max-width:390px){#tabList button{font-size:11px;padding:5px 4px}#familyMode{padding:5px}}
-.langPicker{display:flex;align-items:center}.langPicker select{border:1px solid var(--edge);border-radius:8px;background:#fffdf8;color:#245446;padding:7px 8px;font:inherit;font-size:13px}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.langPicker{display:flex;align-items:center;margin:0;flex-shrink:0}.langPicker select{border:1px solid var(--edge);border-radius:8px;background:#fffdf8;color:#245446;padding:7px 8px;font:inherit;font-size:13px}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.langPicker select,#introLanguage{width:auto;margin:0;padding:7px 8px;font-size:14px}
+#introLanguage{margin-top:14px;border:1px solid var(--edge);border-radius:8px;background:white}
+#viewMenu{width:min(315px,94vw)}
+#viewMenu label.option select{flex:0 0 108px;margin:0;padding:7px}
+#fileMenu{width:min(318px,94vw);min-width:0}
+dialog footer,#modal .paletteBar{flex-wrap:wrap}
+@media(max-width:420px){.brand span{display:none}#fileMenu{right:-48px;width:min(318px,91vw)}}
+@media(max-width:360px){#goHome span,#familyMode span{display:none}#goHome .i,#familyMode .i{display:block}.langPicker select{padding:7px 3px}header{gap:4px;padding-inline:6px}#file,#add{padding:9px}#fileMenu{right:-40px}.foot>button{padding-inline:7px}}
 </style></head>
 <body>
 <header>
 <div class="brand"><svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><path d="M22 39Q23 31 16 26L6 21Q14 23 19 25Q16 21 15 15Q20 24 23 24L24 12L26 25Q32 21 34 15Q33 22 30 25L42 20Q29 28 27 33Q26 38 29 40L42 44Q31 44 24 41Q17 44 5 44Z"/><path d="M24 16Q15 9 24 1Q32 8 24 16M17 16Q6 16 7 6Q16 6 17 16M31 16Q30 7 41 6Q42 15 31 16M12 21Q3 23 1 14Q10 13 12 21M36 21Q39 13 47 14Q45 23 36 21M15 30Q11 36 3 32Q8 25 15 30M33 30Q41 25 45 32Q37 36 33 30"/></svg><span>Arrels</span></div>
-<div class="divider"></div><nav id="switcher" aria-label="Arbres familiars"><div id="tabList" role="tablist" aria-label="Canvia d’arbre"></div><button id="rename" aria-label="Canvia el títol i els colors" title="Canvia el títol i els colors"><span hidden id="title"></span><i data-i="edit"></i></button></nav>
+<div class="divider"></div><nav id="switcher" aria-label="Arbres familiars" data-label="trees"><div id="tabList" role="tablist" aria-label="Canvia d’arbre" data-label="switchTree"></div><button id="rename" aria-label="Canvia el títol i els colors" data-label="rename" title="Canvia el títol i els colors" data-tip="rename"><span hidden id="title"></span><i data-i="edit"></i></button></nav>
 <div class="flex"></div>
-<div class="search" id="searchBox"><i data-i="search"></i><input id="query" type="search" placeholder="Busca un familiar…" aria-label="Busca un familiar" autocomplete="off"><kbd>/</kbd><div id="results" class="pop" hidden></div></div>
-<label class="langPicker" title="Idioma / Idioma / Langue"><span class="sr-only">Idioma</span><select id="language" aria-label="Idioma"><option value="ca">Valencià</option><option value="es">Castellano</option><option value="fr">Français</option></select></label>
-<div class="wrap"><button id="file" class="line" aria-label="Fitxer"><i data-i="folder"></i><span>Fitxer</span><i data-i="down"></i></button>
+<div class="search" id="searchBox"><i data-i="search"></i><input id="query" type="search" placeholder="Busca un familiar…" data-placeholder="search" aria-label="Busca un familiar" data-label="search" autocomplete="off"><kbd>/</kbd><div id="results" class="pop" hidden></div></div>
+<label class="langPicker" title="Idioma / Idioma / Langue" data-tip="language"><span class="sr-only" data-i18n="language">Idioma</span><select id="language" aria-label="Idioma" data-label="language"><option value="ca">Valencià</option><option value="es">Castellano</option><option value="fr">Français</option></select></label>
+<div class="wrap"><button id="file" class="line" aria-label="Fitxer" data-label="file"><i data-i="folder"></i><span data-i18n="file">Fitxer</span><i data-i="down"></i></button>
 <div id="fileMenu" class="pop" hidden>
-<div class="cap">Totes les pestanyes</div><button id="portable"><i data-i="book"></i>Guarda l’HTML complet</button>
-<button id="backup"><i data-i="save"></i>Guarda una còpia JSON</button>
-<button id="load"><i data-i="folder"></i>Obri una còpia JSON</button>
-<hr><div class="cap">Pestanya actual</div><button id="single"><i data-i="save"></i>Guarda només este arbre</button>
-<button id="vector"><i data-i="image"></i>Descarrega en SVG</button>
-<button id="paper"><i data-i="print"></i>Imprimix o guarda en PDF</button><hr>
-<button id="new"><i data-i="plus"></i>Afig una pestanya nova</button>
-<button id="reset"><i data-i="undo"></i>Recupera la versió inicial</button>
-<button id="closeExtra" hidden class="warn"><i data-i="x"></i>Lleva esta pestanya</button>
+<div class="cap" data-i18n="allTabs">Totes les pestanyes</div><button id="portable"><i data-i="book"></i><span data-i18n="portable">Guarda l’HTML complet</span></button>
+<button id="backup"><i data-i="save"></i><span data-i18n="backup">Guarda una còpia JSON</span></button>
+<button id="load"><i data-i="folder"></i><span data-i18n="load">Obri una còpia JSON</span></button>
+<hr><div class="cap" data-i18n="currentTab">Pestanya actual</div><button id="single"><i data-i="save"></i><span data-i18n="single">Guarda només este arbre</span></button>
+<button id="vector"><i data-i="image"></i><span data-i18n="vector">Descarrega en SVG</span></button>
+<button id="paper"><i data-i="print"></i><span data-i18n="print">Imprimix o guarda en PDF</span></button><hr>
+<button id="new"><i data-i="plus"></i><span data-i18n="addTab">Afig una pestanya nova</span></button>
+<button id="reset"><i data-i="undo"></i><span data-i18n="reset">Recupera la versió inicial</span></button>
+<button id="closeExtra" hidden class="warn"><i data-i="x"></i><span data-i18n="closeTab">Lleva esta pestanya</span></button>
 </div></div>
-<button class="primary" id="add" aria-label="Afegir familiar"><i data-i="plus"></i><span>Afegir familiar</span></button>
+<button class="primary" id="add" aria-label="Afegir familiar" data-label="add"><i data-i="plus"></i><span data-i18n="add">Afegir familiar</span></button>
 <input type="file" id="upload" accept=".json,application/json" hidden>
 </header>
 <main id="stage">
-<svg id="board" xmlns="http://www.w3.org/2000/svg" aria-label="Arbre genealògic interactiu"><g id="drawing"></g></svg>
-<div class="float" id="views"><button id="viewBtn" title="Opcions de vista"><i data-i="sliders"></i><span>Vista</span><i data-i="down"></i></button><div class="divider"></div><button id="palette" title="Colors i noms de les branques" aria-label="Colors i noms de les branques"><b class="swatches"></b><span>Colors</span></button><button id="familyMode" hidden><i data-i="list"></i><span id="familyText">Línia directa</span></button><div class="pop" id="viewMenu" hidden>
+<svg id="board" xmlns="http://www.w3.org/2000/svg" aria-label="Arbre genealògic interactiu" data-label="board"><g id="drawing"></g></svg>
+<div class="float" id="views"><button id="viewBtn" title="Opcions de vista" data-tip="viewOptions"><i data-i="sliders"></i><span data-i18n="view">Vista</span><i data-i="down"></i></button><div class="divider"></div><button id="palette" title="Colors i noms de les branques" data-tip="palette" aria-label="Colors i noms de les branques" data-label="palette"><b class="swatches"></b><span data-i18n="colors">Colors</span></button><button id="familyMode" hidden><i data-i="list"></i><span id="familyText" data-i18n="direct">Línia directa</span></button><div class="pop" id="viewMenu" hidden>
 <div class="cap" id="summary"></div>
-<label class="check"><input type="checkbox" id="auto" checked>Separació automàtica</label>
-<label class="option">Espai entre cercles<select id="gap"><option value="14">Poc</option><option value="26">Normal</option><option value="48">Ample</option><option value="80">Molt ample</option></select></label>
-<label class="option">Mida de la lletra<select id="size"><option value="100">100 %</option><option value="115">115 %</option><option value="130">130 %</option><option value="150">150 %</option></select></label>
-<button id="readable"><i data-i="search"></i>Acosta per a llegir</button><button id="frame"><i data-i="fit"></i>Enquadra tot l’arbre</button><hr>
-<label class="check"><input type="checkbox" id="dates" checked>Mostra les dates</label>
-<label class="check"><input type="checkbox" id="leaves" checked>Mostra les fulles</label>
-<label class="check"><input type="checkbox" id="marks" checked>Marca les fitxes per revisar</label>
-<label class="check"><input type="checkbox" id="lock">Bloqueja les posicions</label><hr>
-<button id="pending"><i data-i="flag"></i>Fitxes per revisar</button>
-<button id="all"><i data-i="list"></i>Tots els familiars</button>
+<label class="check"><input type="checkbox" id="auto" checked><span data-i18n="auto">Separació automàtica</span></label>
+<label class="option"><span data-i18n="gap">Espai entre cercles</span><select id="gap"><option value="14" data-i18n="near">Poc</option><option value="26" data-i18n="normal">Normal</option><option value="48" data-i18n="wide">Ample</option><option value="80" data-i18n="wider">Molt ample</option></select></label>
+<label class="option"><span data-i18n="size">Mida de la lletra</span><select id="size"><option value="100">100 %</option><option value="115">115 %</option><option value="130">130 %</option><option value="150">150 %</option></select></label>
+<button id="readable"><i data-i="search"></i><span data-i18n="readable">Acosta per a llegir</span></button><button id="frame"><i data-i="fit"></i><span data-i18n="fit">Enquadra tot l’arbre</span></button><hr>
+<label class="check"><input type="checkbox" id="dates" checked><span data-i18n="dates">Mostra les dates</span></label>
+<label class="check"><input type="checkbox" id="leaves" checked><span data-i18n="leaves">Mostra les fulles</span></label>
+<label class="check"><input type="checkbox" id="marks" checked><span data-i18n="marks">Marca les fitxes per revisar</span></label>
+<label class="check"><input type="checkbox" id="lock"><span data-i18n="lock">Bloqueja les posicions</span></label><hr>
+<button id="pending"><i data-i="flag"></i><span data-i18n="pending">Fitxes per revisar</span></button>
+<button id="all"><i data-i="list"></i><span data-i18n="all">Tots els familiars</span></button>
 </div></div>
-<div class="float" id="history"><button class="icon" id="undo" title="Desfés (Ctrl+Z)"><i data-i="undo"></i></button><div class="divider"></div><button class="icon" id="redo" title="Refés (Ctrl+Y)"><i data-i="redo"></i></button></div>
-<div id="legend"></div><div id="hint" hidden>Separa dos dits per a acostar-te<br>o prem un cercle per a editar-lo.</div>
-<div class="float" id="zoom"><button id="goHome" hidden title="Centra la vista en Concha i José"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1V5M12 19V23M1 12H5M19 12H23"/></svg>Els iaios</button><button class="icon" id="minus" title="Allunya"><i data-i="minus"></i></button><button id="pct" title="Torna al 100 %">100 %</button><button class="icon" id="plus" title="Acosta"><i data-i="plus"></i></button><div class="divider"></div><button id="fit" title="Enquadra tot l’arbre" class="icon"><i data-i="fit"></i></button></div>
-<div id="status"><i data-i="check"></i><span id="saved"></span><button id="help" title="Com funciona">?</button></div>
-<form id="panel" class="panel" hidden><div class="head"><h2 id="heading"></h2><button class="icon" type="button" id="close" title="Tanca"><i data-i="x"></i></button></div>
-<div id="fields"></div><div class="foot"><button type="button" class="warn icon" id="remove" title="Elimina la fitxa"><i data-i="trash"></i></button><div class="flex"></div><button type="button" id="cancel">Cancel·la</button><button class="primary" id="submit">Guarda</button></div></form>
+<div class="float" id="history"><button class="icon" id="undo" title="Desfés (Ctrl+Z)" data-tip="undo"><i data-i="undo"></i></button><div class="divider"></div><button class="icon" id="redo" title="Refés (Ctrl+Y)" data-tip="redo"><i data-i="redo"></i></button></div>
+<div id="legend"></div><div id="hint" hidden><span data-i18n="pinch">Separa dos dits per a acostar-te</span><br><span data-i18n="tap">o prem un cercle per a editar-lo.</span></div>
+<div class="float" id="zoom"><button id="goHome" data-label="grandparents" hidden title="Centra la vista en Concha i José" data-tip="center"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1V5M12 19V23M1 12H5M19 12H23"/></svg><span data-i18n="grandparents">Els iaios</span></button><button class="icon" id="minus" title="Allunya" data-tip="zoomOut"><i data-i="minus"></i></button><button id="pct" title="Torna al 100 %" data-tip="actualSize">100 %</button><button class="icon" id="plus" title="Acosta" data-tip="zoomIn"><i data-i="plus"></i></button><div class="divider"></div><button id="fit" title="Enquadra tot l’arbre" data-tip="fit" class="icon"><i data-i="fit"></i></button></div>
+<div id="status"><i data-i="check"></i><span id="saved"></span><button id="help" title="Com funciona" data-tip="help">?</button></div>
+<form id="panel" class="panel" hidden><div class="head"><h2 id="heading"></h2><button class="icon" type="button" id="close" title="Tanca" data-tip="close"><i data-i="x"></i></button></div>
+<div id="fields"></div><div class="foot"><button type="button" class="warn icon" id="remove" title="Elimina la fitxa" data-tip="remove"><i data-i="trash"></i></button><div class="flex"></div><button type="button" id="cancel"><span data-i18n="cancel">Cancel·la</span></button><button class="primary" id="submit"><span data-i18n="save">Guarda</span></button></div></form>
 <div role="status" id="toast" hidden></div></main>
-<dialog id="modal"><form method="dialog"><h2 id="dialogTitle"></h2><div id="body"></div><footer><button value="no" formnovalidate id="no">Cancel·la</button><button value="yes" id="yes" class="primary">D’acord</button></footer></form></dialog>
+<dialog id="modal"><form method="dialog"><h2 id="dialogTitle"></h2><div id="body"></div><footer><button value="no" formnovalidate id="no"><span data-i18n="cancel">Cancel·la</span></button><button value="yes" id="yes" class="primary"><span data-i18n="confirm">D’acord</span></button></footer></form></dialog>
 <section id="print"></section>
 <script id="seed" type="application/json">{"format":"Arrels-3","trees":[{"title":"Arbre matern","people":[{"id":1,"x":796,"y":620,"c":0,"n":"Bautista","s":"Pachés González","b":"1884","d":"1955","q":false,"place":"","note":"","ref":"Dibuix familiar · Arbre matern"},{"id":2,"x":1012,"y":618,"c":1,"n":"Eugenia","s":"Juan García","b":"1886","d":"1951","q":false,"place":"","note":"","ref":"Dibuix familiar · Arbre matern"},{"id":3,"x":769,"y":882,"c":0,"n":"Bautista","s":"Pachés","b":"","d":"","q":true,"place":"","note":"","ref":"Dibuix familiar · Arbre matern"},{"id":4,"x":578,"y":883,"c":7,"n":"Justina","s":"González","b":"","d":"","q":true,"place":"","note":"","ref":"Dibuix familiar · Arbre matern"},{"id":5,"x":985,"y":891,"c":1,"n":"Eugenia","s":"García Martí","b":"","d":"","q":true,"place":"","note":"","ref":"Dibuix familiar · Arbre matern"},{"id":6,"x":1197,"y":899,"c":7,"n":"Juan Bta.","s":"Juan Cardona","b":"","d":"","q":true,"place":"","note":"","ref":"Dibuix familiar · Arbre matern"},{"id":7,"x":53,"y":454,"c":0,"n":"Dolores","s":"Pachés González","b":"","d":"","q":false,"place":"","note":"","ref":"Dibuix familiar · Arbre matern"},{"id":8,"x":-277,"y":488,"c":0,"n":"Carmen","s":"Pachés González","b":"","d":"","q":false,"place":"","note":"","ref":"Dibuix familiar · Arbre matern"},{"id":9,"x":-595,"y":560,"c":0,"n":"Vicente","s":"Pachés González","b":"","d":"","q":false,"place":"","note":"","ref":"Dibuix familiar · Arbre matern"},{"id":10,"x":339,"y":826,"c":0,"n":"Salvador","s":"Pachés González","b":"","d":"","q":false,"place":"","note":"","ref":"Dibuix familiar · Arbre matern"},{"id":11,"x":1596,"y":580,"c":1,"n":"María Ángeles","s":"Juan García","b":"","d":"","q":false,"place":"","note":"","ref":"Dibuix familiar · Arbre matern"},{"id":12,"x":1432,"y":795,"c":1,"n":"Dolores","s":"Juan García","b":"","d":"","q":false,"place":"","note":"","ref":"Dibuix familiar · Arbre matern"},{"id":13,"x":1969,"y":495,"c":15,"n":"Juan","s":"Borràs Juan","b":"","d":"","q":false,"place":"","note":"","ref":"Dibuix familiar · Arbre matern"},{"id":14,"x":2036,"y":808,"c":15,"n":"Pura","s":"Borràs Juan","b":"","d":"","q":false,"place":"","note":"","ref":"Dibuix familiar · Arbre matern"},{"id":15,"x":773,"y":265,"c":2,"n":"Concha","s":"Pachés Juan","b":"1912","d":"1994","q":false,"place":"","note":"","ref":"Dibuix familiar · Arbre matern"},{"id":16,"x":984,"y":273,"c":7,"n":"José","s":"Talens Moya","b":"","d":"","q":true,"place":"","note":"","ref":"Dibuix familiar · Arbre matern"},{"id":17,"x":441,"y":485,"c":2,"n":"Isabel","s":"Pachés Juan","b":"","d":"","q":false,"place":"","note":"","ref":"Dibuix familiar · Arbre matern"},{"id":18,"x":1300,"y":257,"c":2,"n":"Bautista","s":"Pachés Juan","b":"","d":"","q":false,"place":"","note":"","ref":"Dibuix familiar · Arbre matern"},{"id":19,"x":282,"y":179,"c":2,"n":"Isabelín","s":"Félix Pachés","b":"","d":"","q":true,"place":"","note":"","ref":"Dibuix familiar · Arbre matern"},{"id":20,"x":-102,"y":117,"c":9,"n":"Vicente","s":"Espí Félix","b":"","d":"","q":false,"place":"","note":"","ref":"Dibuix familiar · Arbre matern"},{"id":21,"x":1500,"y":110,"c":12,"n":"M.ª Carmen","s":"Pachés Benito","b":"","d":"","q":false,"place":"","note":"","ref":"Dibuix familiar · Arbre matern"},{"id":22,"x":1575,"y":333,"c":12,"n":"Conchín","s":"Pachés Benito","b":"","d":"","q":true,"place":"","note":"","ref":"Dibuix familiar · Arbre matern"},{"id":23,"x":958,"y":100,"c":4,"n":"Juan","s":"Talens Pachés","b":"09/05/1943","d":"","q":false,"place":"Barcelona","note":"","ref":"Dibuix familiar · Arbre matern"},{"id":24,"x":1180,"y":88,"c":2,"n":"Maribel","s":"Felis Blasco","b":"05/01/1948","d":"","q":true,"place":"Madrid","note":"","ref":"Dibuix familiar · Arbre matern"},{"id":25,"x":720,"y":80,"c":4,"n":"José","s":"Talens Pachés","b":"","d":"","q":false,"place":"","note":"","ref":"Dibuix familiar · Arbre matern"},{"id":26,"x":890,"y":-102,"c":8,"n":"Enrique","s":"Talens Felis","b":"1971","d":"2013","q":false,"place":"","note":"","ref":"Dibuix familiar · Arbre matern"},{"id":27,"x":1133,"y":-214,"c":8,"n":"Cristina","s":"Talens Felis","b":"1974","d":"","q":false,"place":"","note":"","ref":"Dibuix familiar · Arbre matern"},{"id":28,"x":1313,"y":-131,"c":8,"n":"Juan Bta.","s":"Talens Felis","b":"1979","d":"","q":false,"place":"","note":"","ref":"Dibuix familiar · Arbre matern"},{"id":30,"x":463,"y":-151,"c":2,"n":"José Ángel","s":"Talens Gimeno","b":"","d":"","q":false,"place":"","note":"","ref":"Dibuix familiar · Arbre matern"},{"id":31,"x":829,"y":-409,"c":2,"n":"Ángela","s":"Talens Gimeno","b":"","d":"","q":false,"place":"","note":"","ref":"Dibuix familiar · Arbre matern"},{"id":32,"x":1936,"y":-65,"c":18,"n":"Sonia","s":"Martín Pachés","b":"","d":"","q":true,"place":"","note":"","ref":"Dibuix familiar · Arbre matern"},{"id":33,"x":1768,"y":-134,"c":18,"n":"M.ª Carmen","s":"Martín Pachés","b":"","d":"","q":true,"place":"","note":"","ref":"Dibuix familiar · Arbre matern"},{"id":34,"x":2043,"y":251,"c":13,"n":"Isabel","s":"Sánchez Pachés","b":"","d":"","q":true,"place":"","note":"","ref":"Dibuix familiar · Arbre matern"},{"id":35,"c":3,"q":false,"n":"Pedro","s":"Pachés","b":"","d":"","place":"","ref":"","note":"","x":84,"y":905},{"id":36,"c":3,"q":false,"n":"Salvador","s":"Pachés","b":"","d":"","place":"","ref":"","note":"","x":146,"y":982},{"id":37,"c":3,"q":false,"n":"Bautista","s":"Pachés","b":"","d":"","place":"","ref":"","note":"","x":393,"y":1040},{"id":38,"c":3,"q":false,"n":"Lluis","s":"Pachés","b":"","d":"","place":"","ref":"","note":"","x":83,"y":742},{"id":39,"c":2,"q":false,"n":"Inma","s":"Talens Gimeno","b":"","d":"","place":"","ref":"","note":"","x":623,"y":-301},{"id":40,"c":7,"q":false,"n":"Javier","s":"Candel Navarro","b":"","d":"","place":"","ref":"","note":"","x":466,"y":-367},{"id":41,"c":7,"q":false,"n":"Àngela","s":"Gimeno Sanchis","b":"","d":"","place":"","ref":"","note":"","x":517,"y":105},{"id":42,"c":6,"q":true,"n":"Juana Bautista","s":"Pachés Prats","b":"","d":"","place":"","ref":"","note":"","x":-818,"y":367},{"id":43,"c":6,"q":false,"n":"Vicente","s":"Paches Prats","b":"","d":"","place":"","ref":"","note":"","x":-875,"y":554},{"id":44,"c":6,"q":true,"n":"Fill","s":"Pachés Prats","b":"","d":"","place":"","ref":"","note":"","x":-878,"y":536},{"id":45,"c":6,"q":true,"n":"Filla","s":"Pachés Prats","b":"","d":"","place":"","ref":"","note":"","x":-697,"y":224},{"id":46,"c":7,"q":false,"n":"Dolores","s":"Prats","b":"","d":"","place":"","ref":"","note":"","x":-668,"y":618},{"id":47,"c":7,"q":true,"n":"Julio","s":"","b":"","d":"","place":"","ref":"","note":"","x":-827,"y":105},{"id":48,"c":7,"q":false,"n":"Vicente","s":"Felix Palomares","b":"","d":"","place":"","ref":"","note":"","x":592,"y":350},{"id":49,"c":5,"q":true,"n":"Filla","s":"","b":"","d":"","place":"","ref":"","note":"","x":-86,"y":335},{"id":50,"c":5,"q":true,"n":"Filla","s":"","b":"","d":"","place":"","ref":"","note":"","x":150,"y":402},{"id":51,"c":5,"q":true,"n":"Fill","s":"","b":"","d":"","place":"","ref":"","note":"","x":-277,"y":283},{"id":52,"c":5,"q":true,"n":"Filla","s":"","b":"","d":"","place":"","ref":"","note":"","x":-381,"y":279},{"id":53,"c":7,"q":false,"n":"Juan","s":"Espí Grau","b":"","d":"","place":"","ref":"","note":"","x":123,"y":237},{"id":54,"c":9,"q":false,"n":"Amparín","s":"Espí Fèlix","b":"","d":"","place":"","ref":"","note":"","x":-113,"y":-73},{"id":55,"c":7,"q":false,"n":"Vicente","s":"Sifres Salom","b":"","d":"","place":"","ref":"","note":"","x":64,"y":-58},{"id":56,"c":10,"q":false,"n":"Aina","s":"Sifres Espí","b":"","d":"","place":"","ref":"","note":"","x":-143,"y":-280},{"id":57,"c":7,"q":false,"n":"Rita","s":"Benito González","b":"","d":"","place":"","ref":"","note":"","x":1360,"y":433},{"id":58,"c":7,"q":false,"n":"Juan","s":"Sánchez Morcillo","b":"","d":"","place":"","ref":"","note":"","x":1731,"y":386},{"id":59,"c":13,"q":false,"n":"Juan","s":"Sánchez Pachés","b":"","d":"","place":"","ref":"","note":"","x":1900,"y":145},{"id":60,"c":14,"q":false,"n":"Lolita","s":"Gandia Juan","b":"","d":"","place":"","ref":"","note":"","x":1430,"y":1043},{"id":61,"c":14,"q":false,"n":"Enrique","s":"Gandia Juan","b":"","d":"","place":"","ref":"","note":"","x":1640,"y":1005},{"id":62,"c":15,"q":false,"n":"Vicente","s":"Borràs Juan","b":"","d":"","place":"","ref":"","note":"","x":2067,"y":638},{"id":63,"c":7,"q":false,"n":"Feli","s":"Mafé Durà","b":"","d":"","place":"","ref":"","note":"","x":1503,"y":-154},{"id":64,"c":7,"q":true,"n":"Marcial","s":"Martín","b":"","d":"","place":"","ref":"","note":"","x":1685,"y":170},{"id":65,"c":16,"q":false,"n":"Joana","s":"Talens Mafé","b":"","d":"","place":"","ref":"","note":"","x":1505,"y":-433},{"id":66,"c":16,"q":false,"n":"Adrià","s":"Talens Mafé","b":"","d":"","place":"","ref":"","note":"","x":1701,"y":-383},{"id":67,"c":7,"q":false,"n":"Toni","s":"Mascarell Torres","b":"","d":"","place":"","ref":"","note":"","x":962,"y":-249},{"id":68,"c":17,"q":false,"n":"Júlia","s":"Mascarell Talens","b":"","d":"","place":"","ref":"","note":"","x":1133,"y":-419},{"id":69,"c":17,"q":false,"n":"Roc","s":"Mascarell Talens","b":"","d":"","place":"","ref":"","note":"","x":1237,"y":-384},{"id":70,"c":7,"q":true,"n":"Maria","s":"","b":"","d":"","place":"","ref":"","note":"","x":323,"y":-27},{"id":71,"c":2,"q":true,"n":"Lucas","s":"Talens","b":"","d":"","place":"","ref":"","note":"","x":198,"y":-220},{"id":72,"c":2,"q":false,"n":"Inés","s":"Talens","b":"","d":"","place":"","ref":"","note":"","x":254,"y":-292},{"id":73,"c":7,"q":false,"n":"Neco","s":"","b":"","d":"","place":"","ref":"","note":"","x":843,"y":-439}],"links":[[3,4,"pair"],[3,1,"child"],[4,1,"child"],[3,7,"child"],[4,7,"child"],[3,8,"child"],[4,8,"child"],[3,9,"child"],[4,9,"child"],[3,10,"child"],[4,10,"child"],[5,6,"pair"],[5,2,"child"],[6,2,"child"],[5,11,"child"],[6,11,"child"],[5,12,"child"],[6,12,"child"],[1,2,"pair"],[1,17,"child"],[2,17,"child"],[1,15,"child"],[2,15,"child"],[1,18,"child"],[2,18,"child"],[15,16,"pair"],[15,23,"child"],[16,23,"child"],[15,25,"child"],[16,25,"child"],[23,24,"pair"],[23,26,"child"],[24,26,"child"],[23,27,"child"],[24,27,"child"],[23,28,"child"],[24,28,"child"],[11,13,"child"],[11,14,"child"],[17,19,"child"],[19,20,"child"],[18,21,"child"],[18,22,"child"],[25,30,"child"],[25,31,"child"],[21,32,"child"],[21,33,"child"],[22,34,"child"],[10,35,"child"],[10,36,"child"],[10,37,"child"],[10,38,"child"],[25,39,"child"],[39,40,"pair"],[25,41,"pair"],[9,42,"child"],[9,43,"child"],[9,44,"child"],[9,45,"child"],[9,46,"pair"],[45,47,"pair"],[17,48,"pair"],[7,49,"child"],[7,50,"child"],[8,51,"child"],[8,52,"child"],[19,53,"pair"],[19,54,"child"],[54,55,"pair"],[54,56,"child"],[55,56,"child"],[41,39,"child"],[41,30,"child"],[41,31,"child"],[46,44,"child"],[46,42,"child"],[46,45,"child"],[46,43,"child"],[53,54,"child"],[53,20,"child"],[48,19,"child"],[18,57,"pair"],[57,21,"child"],[57,22,"child"],[22,58,"pair"],[58,34,"child"],[22,59,"child"],[58,59,"child"],[12,60,"child"],[12,61,"child"],[11,62,"child"],[28,63,"pair"],[21,64,"pair"],[28,65,"child"],[63,65,"child"],[28,66,"child"],[63,66,"child"],[67,27,"pair"],[64,33,"child"],[64,32,"child"],[27,68,"child"],[67,68,"child"],[27,69,"child"],[67,69,"child"],[30,70,"pair"],[30,71,"child"],[70,71,"child"],[30,72,"child"],[70,72,"child"],[31,73,"pair"]],"art":true,"labels":["Pachés","Juan","Descendència","Pachés-González","Ocre","Marró","Vicente Pachés González","Casats","Talens-Felis","Espí-Fèlix","Sifre-Espí","Fèlix-Pachés","Pachés-Benito","Sánchez-Pachés","Gandia-Juan","Borras-Juan","Talens-Mafé","Mascarell Talens","Martín Pachés"],"colors":["#b34435","#247356","#614979","#366d95","#95631e","#7c5148","#d13db1","#d6c400","#d076b8","#4d998c","#587338","#a04053","#926a12","#335872","#267b88","#934771","#92562d","#4d5a9a","#587338"],"auto":true,"size":100,"gap":26,"anchor":73,"uid":"arrels-v5-full-2026-12-22"},{"title":"Talens · Enguix","people":[{"id":1,"x":530,"y":1285,"c":0,"n":"Amparo","s":"Talens Enguix","b":"","d":"","q":false,"place":"","note":"","ref":"Arbre manuscrit de la família Talens · Enguix"},{"id":2,"x":937,"y":1300,"c":0,"n":"María","s":"Talens Enguix","b":"","d":"","q":false,"place":"","note":"","ref":"Arbre manuscrit de la família Talens · Enguix"},{"id":3,"x":1300,"y":1302,"c":0,"n":"Inocencio","s":"Talens Enguix","b":"","d":"","q":false,"place":"","note":"","ref":"Arbre manuscrit de la família Talens · Enguix"},{"id":4,"x":1740,"y":1302,"c":0,"n":"Santiago","s":"Talens Enguix","b":"","d":"","q":false,"place":"","note":"","ref":"Arbre manuscrit de la família Talens · Enguix"},{"id":5,"x":2230,"y":1294,"c":0,"n":"Salvador","s":"Talens Enguix","b":"","d":"","q":false,"place":"","note":"","ref":"Arbre manuscrit de la família Talens · Enguix"},{"id":6,"x":137,"y":1130,"c":0,"n":"Asunción","s":"Talens Enguix","b":"","d":"","q":false,"place":"","note":"","ref":"Arbre manuscrit de la família Talens · Enguix"},{"id":7,"x":110,"y":785,"c":1,"n":"Juan","s":"Escrivà Talens","b":"","d":"","q":false,"place":"","note":"","ref":"Arbre manuscrit de la família Talens · Enguix"},{"id":8,"x":-93,"y":653,"c":2,"n":"Juan","s":"Escrivà Toledo","b":"","d":"","q":false,"place":"","note":"","ref":"Arbre manuscrit de la família Talens · Enguix"},{"id":9,"x":-106,"y":908,"c":2,"n":"Elena","s":"Escrivà Toledo","b":"","d":"","q":false,"place":"","note":"","ref":"Arbre manuscrit de la família Talens · Enguix"},{"id":10,"x":97,"y":428,"c":1,"n":"Miguel","s":"Escrivà Talens","b":"","d":"","q":false,"place":"","note":"","ref":"Arbre manuscrit de la família Talens · Enguix"},{"id":11,"x":-67,"y":178,"c":2,"n":"Vicente","s":"Escrivà Lurbe","b":"","d":"","q":true,"place":"","note":"","ref":"Arbre manuscrit de la família Talens · Enguix"},{"id":12,"x":137,"y":110,"c":2,"n":"Nom pendent","s":"Escrivà Lurbe","b":"","d":"","q":true,"place":"","note":"En el cercle només es distingixen els cognoms.","ref":"Arbre manuscrit de la família Talens · Enguix"},{"id":13,"x":321,"y":209,"c":2,"n":"Ángela","s":"Escrivà Lurbe","b":"","d":"","q":true,"place":"","note":"","ref":"Arbre manuscrit de la família Talens · Enguix"},{"id":14,"x":327,"y":433,"c":2,"n":"Miguel","s":"Escrivà Lurbe","b":"","d":"","q":true,"place":"","note":"","ref":"Arbre manuscrit de la família Talens · Enguix"},{"id":15,"x":562,"y":932,"c":1,"n":"Amparo","s":"Manclús Talens","b":"","d":"","q":true,"place":"","note":"","ref":"Arbre manuscrit de la família Talens · Enguix"},{"id":16,"x":455,"y":642,"c":2,"n":"Eduardo","s":"Canet Manclús","b":"","d":"","q":true,"place":"","note":"","ref":"Arbre manuscrit de la família Talens · Enguix"},{"id":17,"x":646,"y":475,"c":2,"n":"Vicente","s":"Canet Manclús","b":"","d":"","q":true,"place":"","note":"","ref":"Arbre manuscrit de la família Talens · Enguix"},{"id":18,"x":731,"y":698,"c":2,"n":"Pepe","s":"Canet Manclús","b":"","d":"","q":true,"place":"","note":"","ref":"Arbre manuscrit de la família Talens · Enguix"},{"id":19,"x":903,"y":1048,"c":1,"n":"Tino","s":"Talens Talens","b":"","d":"","q":true,"place":"","note":"El nom també es podria llegir com a Rino.","ref":"Arbre manuscrit de la família Talens · Enguix"},{"id":20,"x":1000,"y":799,"c":1,"n":"María","s":"Talens Talens","b":"","d":"","q":true,"place":"","note":"","ref":"Arbre manuscrit de la família Talens · Enguix"},{"id":21,"x":1304,"y":1013,"c":1,"n":"María","s":"García Talens","b":"","d":"","q":false,"place":"","note":"","ref":"Arbre manuscrit de la família Talens · Enguix"},{"id":22,"x":1220,"y":532,"c":1,"n":"Juanito","s":"García Talens","b":"","d":"","q":true,"place":"","note":"","ref":"Arbre manuscrit de la família Talens · Enguix"},{"id":23,"x":1140,"y":210,"c":1,"n":"Pepito","s":"García Talens","b":"","d":"","q":false,"place":"","note":"","ref":"Arbre manuscrit de la família Talens · Enguix"},{"id":24,"x":1440,"y":562,"c":2,"n":"Benigno","s":"García Galiana","b":"","d":"","q":true,"place":"","note":"","ref":"Arbre manuscrit de la família Talens · Enguix"},{"id":25,"x":1410,"y":277,"c":2,"n":"Nom pendent","s":"García Galiana","b":"","d":"","q":true,"place":"","note":"En el cercle només es distingixen els cognoms.","ref":"Arbre manuscrit de la família Talens · Enguix"},{"id":26,"x":1732,"y":1032,"c":1,"n":"Santiago","s":"Talens Chofre","b":"","d":"","q":true,"place":"","note":"","ref":"Arbre manuscrit de la família Talens · Enguix"},{"id":27,"x":1762,"y":476,"c":1,"n":"Josefa","s":"Talens Chofre","b":"","d":"","q":true,"place":"","note":"","ref":"Arbre manuscrit de la família Talens · Enguix"},{"id":28,"x":1458,"y":827,"c":2,"n":"Eduardo","s":"Talens Escrihuela","b":"","d":"","q":true,"place":"","note":"","ref":"Arbre manuscrit de la família Talens · Enguix"},{"id":29,"x":1584,"y":682,"c":2,"n":"Consuelo","s":"Talens Escrihuela","b":"","d":"","q":true,"place":"","note":"","ref":"Arbre manuscrit de la família Talens · Enguix"},{"id":30,"x":1921,"y":1164,"c":2,"n":"Santiago","s":"Talens Escrihuela","b":"","d":"","q":true,"place":"","note":"","ref":"Arbre manuscrit de la família Talens · Enguix"},{"id":31,"x":2002,"y":982,"c":2,"n":"Pepa","s":"Talens Escrihuela","b":"","d":"","q":true,"place":"","note":"","ref":"Arbre manuscrit de la família Talens · Enguix"},{"id":32,"x":1936,"y":715,"c":2,"n":"Paco","s":"Talens Escrihuela","b":"","d":"","q":true,"place":"","note":"","ref":"Arbre manuscrit de la família Talens · Enguix"},{"id":33,"x":1662,"y":171,"c":2,"n":"Rosa Mari","s":"Juan Talens","b":"","d":"","q":true,"place":"","note":"","ref":"Arbre manuscrit de la família Talens · Enguix"},{"id":34,"x":1890,"y":244,"c":2,"n":"Pepita","s":"Juan Talens","b":"","d":"","q":false,"place":"","note":"","ref":"Arbre manuscrit de la família Talens · Enguix"},{"id":35,"x":2224,"y":1064,"c":1,"n":"Salvador","s":"Talens Mollà","b":"","d":"","q":false,"place":"","note":"","ref":"Arbre manuscrit de la família Talens · Enguix"},{"id":36,"x":2684,"y":1221,"c":2,"n":"Salvador","s":"Talens Escandell","b":"","d":"","q":true,"place":"","note":"","ref":"Arbre manuscrit de la família Talens · Enguix"},{"id":37,"x":2909,"y":1107,"c":2,"n":"Antonio","s":"Talens Escandell","b":"","d":"","q":true,"place":"","note":"","ref":"Arbre manuscrit de la família Talens · Enguix"},{"id":38,"x":2642,"y":1014,"c":2,"n":"Vicenta","s":"Talens Escandell","b":"","d":"","q":true,"place":"","note":"","ref":"Arbre manuscrit de la família Talens · Enguix"},{"id":39,"x":2334,"y":815,"c":1,"n":"José","s":"Talens Mollà","b":"","d":"","q":true,"place":"","note":"Comprova el segon cognom i la possible coincidència amb la fitxa de José Talens Moya de l’arbre matern.","ref":"Arbre manuscrit de la família Talens · Enguix"},{"id":40,"x":2835,"y":703,"c":2,"n":"Pepe","s":"Talens Pachés","b":"","d":"","q":true,"place":"","note":"Possible coincidència amb José Talens Pachés de l’arbre matern.","ref":"Arbre manuscrit de la família Talens · Enguix"},{"id":41,"x":2858,"y":909,"c":2,"n":"Juan","s":"Talens Pachés","b":"","d":"","q":true,"place":"","note":"Possible coincidència amb Juan Talens Pachés de l’arbre matern.","ref":"Arbre manuscrit de la família Talens · Enguix"},{"id":42,"x":2240,"y":575,"c":1,"n":"Emilia","s":"Talens Mollà","b":"","d":"","q":false,"place":"","note":"","ref":"Arbre manuscrit de la família Talens · Enguix"},{"id":43,"x":2498,"y":470,"c":2,"n":"Isabel","s":"Vercher Talens","b":"","d":"","q":true,"place":"","note":"","ref":"Arbre manuscrit de la família Talens · Enguix"},{"id":44,"x":2890,"y":503,"c":2,"n":"Joaquín","s":"Vercher Talens","b":"","d":"","q":true,"place":"","note":"","ref":"Arbre manuscrit de la família Talens · Enguix"},{"id":45,"x":2570,"y":669,"c":2,"n":"Vicente","s":"Vercher Talens","b":"","d":"","q":true,"place":"","note":"","ref":"Arbre manuscrit de la família Talens · Enguix"},{"id":46,"x":2215,"y":330,"c":1,"n":"Amparo","s":"Talens Mollà","b":"","d":"","q":false,"place":"","note":"","ref":"Arbre manuscrit de la família Talens · Enguix"},{"id":47,"x":2507,"y":258,"c":2,"n":"Salvador","s":"Martínez Talens","b":"","d":"","q":true,"place":"","note":"","ref":"Arbre manuscrit de la família Talens · Enguix"},{"id":48,"x":2860,"y":78,"c":2,"n":"Vicente","s":"Martínez Talens","b":"","d":"","q":true,"place":"","note":"","ref":"Arbre manuscrit de la família Talens · Enguix"},{"id":49,"x":2791,"y":292,"c":2,"n":"Antonio","s":"Martínez Talens","b":"","d":"","q":true,"place":"","note":"","ref":"Arbre manuscrit de la família Talens · Enguix"},{"id":50,"x":2232,"y":84,"c":1,"n":"Antonio","s":"Talens Mollà","b":"","d":"","q":true,"place":"","note":"","ref":"Arbre manuscrit de la família Talens · Enguix"},{"id":51,"x":2467,"y":-12,"c":2,"n":"Pepita","s":"Talens","b":"","d":"","q":true,"place":"","note":"En el dibuix només es distingix un cognom.","ref":"Arbre manuscrit de la família Talens · Enguix"},{"id":52,"x":2200,"y":-137,"c":1,"n":"Pepita","s":"Talens Mollà","b":"","d":"","q":false,"place":"","note":"","ref":"Arbre manuscrit de la família Talens · Enguix"},{"id":53,"x":2715,"y":-150,"c":2,"n":"Vicente","s":"Marchés Talens","b":"","d":"","q":true,"place":"","note":"El primer cognom és de lectura dubtosa.","ref":"Arbre manuscrit de la família Talens · Enguix"},{"id":54,"x":1390,"y":1545,"c":0,"n":"Inocencia","s":"Enguix Salom","b":"","d":"","q":false,"place":"","note":"","ref":"Arbre manuscrit de la família Talens · Enguix"},{"id":55,"x":1646,"y":1545,"c":0,"n":"Santiago","s":"Talens Escrihuela","b":"","d":"","q":false,"place":"","note":"","ref":"Arbre manuscrit de la família Talens · Enguix"},{"id":56,"x":2467,"y":1300,"c":1,"n":"Emilia","s":"Mollà Chofre","b":"","d":"","q":true,"place":"","note":"Nom anotat a mà al costat de Salvador Talens Enguix. Cal comprovar el segon cognom i la filiació.","ref":"Arbre manuscrit de la família Talens · Enguix"}],"links":[[54,55,"pair"],[5,56,"pair"],[54,1,"child"],[54,2,"child"],[54,3,"child"],[54,4,"child"],[54,5,"child"],[54,6,"child"],[55,1,"child"],[55,2,"child"],[55,3,"child"],[55,4,"child"],[55,5,"child"],[55,6,"child"],[6,7,"child"],[6,10,"child"],[7,8,"child"],[7,9,"child"],[10,11,"child"],[10,12,"child"],[10,13,"child"],[10,14,"child"],[1,15,"child"],[15,16,"child"],[15,17,"child"],[15,18,"child"],[2,19,"child"],[2,20,"child"],[3,21,"child"],[3,22,"child"],[3,23,"child"],[22,24,"child"],[22,25,"child"],[4,26,"child"],[4,27,"child"],[26,28,"child"],[26,29,"child"],[26,30,"child"],[26,31,"child"],[26,32,"child"],[27,33,"child"],[27,34,"child"],[5,35,"child"],[5,39,"child"],[5,42,"child"],[5,46,"child"],[5,50,"child"],[5,52,"child"],[56,35,"child"],[56,39,"child"],[56,42,"child"],[56,46,"child"],[56,50,"child"],[56,52,"child"],[35,36,"child"],[35,37,"child"],[35,38,"child"],[39,40,"child"],[39,41,"child"],[42,43,"child"],[42,44,"child"],[42,45,"child"],[46,47,"child"],[46,48,"child"],[46,49,"child"],[50,51,"child"],[52,53,"child"]],"art":false,"scheme":"enguix","labels":["Talens Enguix","Segona generació","Tercera generació","Verda","Ocre","Morada"],"colors":["#356f95","#b64c43","#526771","#247356","#95631e","#614979"],"auto":true,"gap":26,"size":115},{"title":"Concha i José","people":[{"id":1,"x":-602,"y":336,"c":0,"n":"Bautista","s":"Pachés González","b":"1884","d":"1955","q":false,"place":"","note":"","ref":"Dibuix familiar · Arbre matern"},{"id":2,"x":-356,"y":336,"c":0,"n":"Eugenia","s":"Juan García","b":"1886","d":"1951","q":false,"place":"","note":"","ref":"Dibuix familiar · Arbre matern"},{"id":3,"x":-1010,"y":900,"c":0,"n":"Bautista","s":"Pachés","b":"","d":"","q":true,"place":"","note":"","ref":"Dibuix familiar · Arbre matern"},{"id":4,"x":-777,"y":900,"c":0,"n":"Justina","s":"González","b":"","d":"","q":true,"place":"","note":"","ref":"Dibuix familiar · Arbre matern"},{"id":5,"x":-383,"y":956,"c":0,"n":"Eugenia","s":"García Martí","b":"","d":"","q":true,"place":"","note":"","ref":"Dibuix familiar · Arbre matern"},{"id":6,"x":-156,"y":956,"c":0,"n":"Juan Bta.","s":"Juan Cardona","b":"","d":"","q":true,"place":"","note":"","ref":"Dibuix familiar · Arbre matern"},{"id":7,"x":-1100,"y":313,"c":0,"n":"Dolores","s":"Pachés González","b":"","d":"","q":false,"place":"","note":"","ref":"Dibuix familiar · Arbre matern"},{"id":8,"x":-1520,"y":440,"c":0,"n":"Carmen","s":"Pachés González","b":"","d":"","q":false,"place":"","note":"","ref":"Dibuix familiar · Arbre matern"},{"id":9,"x":-1652,"y":197,"c":0,"n":"Vicente","s":"Pachés González","b":"","d":"","q":false,"place":"","note":"","ref":"Dibuix familiar · Arbre matern"},{"id":10,"x":-1413,"y":845,"c":0,"n":"Salvador","s":"Pachés González","b":"","d":"","q":false,"place":"","note":"","ref":"Dibuix familiar · Arbre matern"},{"id":11,"x":-144,"y":508,"c":0,"n":"María Ángeles","s":"Juan García","b":"","d":"","q":false,"place":"","note":"","ref":"Dibuix familiar · Arbre matern"},{"id":12,"x":-493,"y":632,"c":0,"n":"Dolores","s":"Juan García","b":"","d":"","q":false,"place":"","note":"","ref":"Dibuix familiar · Arbre matern"},{"id":13,"x":-143,"y":265,"c":0,"n":"Juan","s":"Borràs Juan","b":"","d":"","q":false,"place":"","note":"","ref":"Dibuix familiar · Arbre matern"},{"id":14,"x":34,"y":398,"c":0,"n":"Pura","s":"Borràs Juan","b":"","d":"","q":false,"place":"","note":"","ref":"Dibuix familiar · Arbre matern"},{"id":15,"x":-191,"y":0,"c":0,"n":"Concha","s":"Pachés Juan","b":"1912","d":"1994","q":false,"place":"","note":"","ref":"Dibuix familiar · Arbre matern"},{"id":16,"x":191,"y":0,"c":1,"n":"José","s":"Talens Mollà","b":"","d":"","q":false,"place":"","note":"Segon cognom confirmat per la família. En la primera transcripció de l’arbre matern figurava com a Moya.","ref":"Dibuix familiar · Arbre matern · Arbre manuscrit de la família Talens · Enguix"},{"id":17,"x":-1028,"y":-11,"c":0,"n":"Isabel","s":"Pachés Juan","b":"","d":"","q":false,"place":"","note":"","ref":"Dibuix familiar · Arbre matern"},{"id":18,"x":-544,"y":10,"c":0,"n":"Bautista","s":"Pachés Juan","b":"","d":"","q":false,"place":"","note":"","ref":"Dibuix familiar · Arbre matern"},{"id":19,"x":-1599,"y":-219,"c":0,"n":"Isabelín","s":"Félix Pachés","b":"","d":"","q":true,"place":"","note":"","ref":"Dibuix familiar · Arbre matern"},{"id":20,"x":-1980,"y":-609,"c":0,"n":"Vicente","s":"Espí Félix","b":"","d":"","q":false,"place":"","note":"","ref":"Dibuix familiar · Arbre matern"},{"id":21,"x":-1027,"y":-257,"c":0,"n":"M.ª Carmen","s":"Pachés Benito","b":"","d":"","q":false,"place":"","note":"","ref":"Dibuix familiar · Arbre matern"},{"id":22,"x":-582,"y":-133,"c":0,"n":"Conchín","s":"Pachés Benito","b":"","d":"","q":true,"place":"","note":"","ref":"Dibuix familiar · Arbre matern"},{"id":23,"x":256,"y":-315,"c":2,"n":"Juan","s":"Talens Pachés","b":"09/05/1943","d":"","q":false,"place":"Barcelona","note":"","ref":"Dibuix familiar · Arbre matern · Arbre manuscrit de la família Talens · Enguix"},{"id":24,"x":515,"y":-315,"c":2,"n":"Maribel","s":"Felis Blasco","b":"05/01/1948","d":"","q":true,"place":"Madrid","note":"","ref":"Dibuix familiar · Arbre matern"},{"id":25,"x":-256,"y":-315,"c":2,"n":"José","s":"Talens Pachés","b":"","d":"","q":false,"place":"","note":"En el dibuix de Talens · Enguix figura com a Pepe Talens Pachés.","ref":"Dibuix familiar · Arbre matern · Arbre manuscrit de la família Talens · Enguix"},{"id":26,"x":253,"y":-585,"c":2,"n":"Enrique","s":"Talens Felis","b":"1971","d":"2013","q":false,"place":"","note":"","ref":"Dibuix familiar · Arbre matern"},{"id":27,"x":512,"y":-650,"c":2,"n":"Cristina","s":"Talens Felis","b":"1974","d":"","q":false,"place":"","note":"","ref":"Dibuix familiar · Arbre matern"},{"id":28,"x":1000,"y":-584,"c":2,"n":"Juan Bta.","s":"Talens Felis","b":"1979","d":"","q":false,"place":"","note":"","ref":"Dibuix familiar · Arbre matern"},{"id":30,"x":-590,"y":-707,"c":2,"n":"José Ángel","s":"Talens Gimeno","b":"","d":"","q":false,"place":"","note":"","ref":"Dibuix familiar · Arbre matern"},{"id":31,"x":-160,"y":-628,"c":2,"n":"Ángela","s":"Talens Gimeno","b":"","d":"","q":false,"place":"","note":"","ref":"Dibuix familiar · Arbre matern"},{"id":32,"x":-1349,"y":-461,"c":0,"n":"Sonia","s":"Martín Pachés","b":"","d":"","q":true,"place":"","note":"","ref":"Dibuix familiar · Arbre matern"},{"id":33,"x":-1070,"y":-448,"c":0,"n":"M.ª Carmen","s":"Martín Pachés","b":"","d":"","q":true,"place":"","note":"","ref":"Dibuix familiar · Arbre matern"},{"id":34,"x":-851,"y":-417,"c":0,"n":"Isabel","s":"Sánchez Pachés","b":"","d":"","q":true,"place":"","note":"","ref":"Dibuix familiar · Arbre matern"},{"id":35,"c":0,"q":false,"n":"Pedro","s":"Pachés","b":"","d":"","place":"","ref":"","note":"","x":-1459,"y":627},{"id":36,"c":0,"q":false,"n":"Salvador","s":"Pachés","b":"","d":"","place":"","ref":"","note":"","x":-1711,"y":1001},{"id":37,"c":0,"q":false,"n":"Bautista","s":"Pachés","b":"","d":"","place":"","ref":"","note":"","x":-1960,"y":847},{"id":38,"c":0,"q":false,"n":"Lluis","s":"Pachés","b":"","d":"","place":"","ref":"","note":"","x":-1720,"y":660},{"id":39,"c":2,"q":false,"n":"Inma","s":"Talens Gimeno","b":"","d":"","place":"","ref":"","note":"","x":-946,"y":-665},{"id":40,"c":2,"q":false,"n":"Javier","s":"Candel Navarro","b":"","d":"","place":"","ref":"","note":"","x":-1185,"y":-692},{"id":41,"c":2,"q":false,"n":"Àngela","s":"Gimeno Sanchis","b":"","d":"","place":"","ref":"","note":"","x":-515,"y":-315},{"id":42,"c":0,"q":true,"n":"Juana Bautista","s":"Pachés Prats","b":"","d":"","place":"","ref":"","note":"","x":-2035,"y":-130},{"id":43,"c":0,"q":false,"n":"Vicente","s":"Paches Prats","b":"","d":"","place":"","ref":"","note":"","x":-2090,"y":307},{"id":44,"c":0,"q":true,"n":"Fill","s":"Pachés Prats","b":"","d":"","place":"","ref":"","note":"","x":-2134,"y":71},{"id":45,"c":0,"q":true,"n":"Filla","s":"Pachés Prats","b":"","d":"","place":"","ref":"","note":"","x":-1695,"y":-57},{"id":46,"c":0,"q":false,"n":"Dolores","s":"Prats","b":"","d":"","place":"","ref":"","note":"","x":-1879,"y":191},{"id":47,"c":0,"q":true,"n":"Julio","s":"","b":"","d":"","place":"","ref":"","note":"","x":-1465,"y":-66},{"id":48,"c":0,"q":false,"n":"Vicente","s":"Felix Palomares","b":"","d":"","place":"","ref":"","note":"","x":-1327,"y":-6},{"id":49,"c":0,"q":true,"n":"Filla","s":"","b":"","d":"","place":"","ref":"","note":"","x":-1035,"y":111},{"id":50,"c":0,"q":true,"n":"Filla","s":"","b":"","d":"","place":"","ref":"","note":"","x":-1387,"y":144},{"id":51,"c":0,"q":true,"n":"Fill","s":"","b":"","d":"","place":"","ref":"","note":"","x":-1950,"y":467},{"id":52,"c":0,"q":true,"n":"Filla","s":"","b":"","d":"","place":"","ref":"","note":"","x":-1732,"y":495},{"id":53,"c":0,"q":false,"n":"Juan","s":"Espí Grau","b":"","d":"","place":"","ref":"","note":"","x":-1833,"y":-251},{"id":54,"c":0,"q":false,"n":"Amparín","s":"Espí Fèlix","b":"","d":"","place":"","ref":"","note":"","x":-1712,"y":-590},{"id":55,"c":0,"q":false,"n":"Vicente","s":"Sifres Salom","b":"","d":"","place":"","ref":"","note":"","x":-1492,"y":-658},{"id":56,"c":0,"q":false,"n":"Aina","s":"Sifres Espí","b":"","d":"","place":"","ref":"","note":"","x":-1696,"y":-876},{"id":57,"c":0,"q":false,"n":"Rita","s":"Benito González","b":"","d":"","place":"","ref":"","note":"","x":-780,"y":12},{"id":58,"c":0,"q":false,"n":"Juan","s":"Sánchez Morcillo","b":"","d":"","place":"","ref":"","note":"","x":-801,"y":-160},{"id":59,"c":0,"q":false,"n":"Juan","s":"Sánchez Pachés","b":"","d":"","place":"","ref":"","note":"","x":-680,"y":-360},{"id":60,"c":0,"q":false,"n":"Lolita","s":"Gandia Juan","b":"","d":"","place":"","ref":"","note":"","x":-704,"y":677},{"id":61,"c":0,"q":false,"n":"Enrique","s":"Gandia Juan","b":"","d":"","place":"","ref":"","note":"","x":-524,"y":422},{"id":62,"c":0,"q":false,"n":"Vicente","s":"Borràs Juan","b":"","d":"","place":"","ref":"","note":"","x":-18,"y":625},{"id":63,"c":2,"q":false,"n":"Feli","s":"Mafé Durà","b":"","d":"","place":"","ref":"","note":"","x":1228,"y":-584},{"id":64,"c":0,"q":true,"n":"Marcial","s":"Martín","b":"","d":"","place":"","ref":"","note":"","x":-1262,"y":-242},{"id":65,"c":2,"q":false,"n":"Joana","s":"Talens Mafé","b":"","d":"","place":"","ref":"","note":"","x":1024,"y":-888},{"id":66,"c":2,"q":false,"n":"Adrià","s":"Talens Mafé","b":"","d":"","place":"","ref":"","note":"","x":1260,"y":-819},{"id":67,"c":2,"q":false,"n":"Toni","s":"Mascarell Torres","b":"","d":"","place":"","ref":"","note":"","x":747,"y":-650},{"id":68,"c":2,"q":false,"n":"Júlia","s":"Mascarell Talens","b":"","d":"","place":"","ref":"","note":"","x":465,"y":-936},{"id":69,"c":2,"q":false,"n":"Roc","s":"Mascarell Talens","b":"","d":"","place":"","ref":"","note":"","x":711,"y":-955},{"id":70,"c":2,"q":true,"n":"Maria","s":"","b":"","d":"","place":"","ref":"","note":"","x":-360,"y":-701},{"id":71,"c":2,"q":true,"n":"Lucas","s":"Talens","b":"","d":"","place":"","ref":"","note":"","x":-601,"y":-924},{"id":72,"c":2,"q":false,"n":"Inés","s":"Talens","b":"","d":"","place":"","ref":"","note":"","x":-375,"y":-965},{"id":73,"c":2,"q":false,"n":"Neco","s":"","b":"","d":"","place":"","ref":"","note":"","x":66,"y":-628},{"id":101,"x":2016,"y":295,"c":1,"n":"Amparo","s":"Talens Enguix","b":"","d":"","q":false,"place":"","note":"","ref":"Arbre manuscrit de la família Talens · Enguix"},{"id":102,"x":2020,"y":794,"c":1,"n":"María","s":"Talens Enguix","b":"","d":"","q":false,"place":"","note":"","ref":"Arbre manuscrit de la família Talens · Enguix"},{"id":103,"x":1732,"y":821,"c":1,"n":"Inocencio","s":"Talens Enguix","b":"","d":"","q":false,"place":"","note":"","ref":"Arbre manuscrit de la família Talens · Enguix"},{"id":104,"x":892,"y":883,"c":1,"n":"Santiago","s":"Talens Enguix","b":"","d":"","q":false,"place":"","note":"","ref":"Arbre manuscrit de la família Talens · Enguix"},{"id":105,"x":358,"y":336,"c":1,"n":"Salvador","s":"Talens Enguix","b":"","d":"","q":false,"place":"","note":"","ref":"Arbre manuscrit de la família Talens · Enguix"},{"id":106,"x":1855,"y":-474,"c":1,"n":"Asunción","s":"Talens Enguix","b":"","d":"","q":false,"place":"","note":"","ref":"Arbre manuscrit de la família Talens · Enguix"},{"id":107,"x":1541,"y":-652,"c":1,"n":"Juan","s":"Escrivà Talens","b":"","d":"","q":false,"place":"","note":"","ref":"Arbre manuscrit de la família Talens · Enguix"},{"id":108,"x":1513,"y":-864,"c":1,"n":"Juan","s":"Escrivà Toledo","b":"","d":"","q":false,"place":"","note":"","ref":"Arbre manuscrit de la família Talens · Enguix"},{"id":109,"x":1718,"y":-945,"c":1,"n":"Elena","s":"Escrivà Toledo","b":"","d":"","q":false,"place":"","note":"","ref":"Arbre manuscrit de la família Talens · Enguix"},{"id":110,"x":2087,"y":-721,"c":1,"n":"Miguel","s":"Escrivà Talens","b":"","d":"","q":false,"place":"","note":"","ref":"Arbre manuscrit de la família Talens · Enguix"},{"id":111,"x":2327,"y":-578,"c":1,"n":"Vicente","s":"Escrivà Lurbe","b":"","d":"","q":true,"place":"","note":"","ref":"Arbre manuscrit de la família Talens · Enguix"},{"id":112,"x":2339,"y":-819,"c":1,"n":"Nom pendent","s":"Escrivà Lurbe","b":"","d":"","q":true,"place":"","note":"En el cercle només es distingixen els cognoms.","ref":"Arbre manuscrit de la família Talens · Enguix"},{"id":113,"x":2110,"y":-964,"c":1,"n":"Ángela","s":"Escrivà Lurbe","b":"","d":"","q":true,"place":"","note":"","ref":"Arbre manuscrit de la família Talens · Enguix"},{"id":114,"x":1900,"y":-1038,"c":1,"n":"Miguel","s":"Escrivà Lurbe","b":"","d":"","q":true,"place":"","note":"","ref":"Arbre manuscrit de la família Talens · Enguix"},{"id":115,"x":1984,"y":-12,"c":1,"n":"Amparo","s":"Manclús Talens","b":"","d":"","q":true,"place":"","note":"","ref":"Arbre manuscrit de la família Talens · Enguix"},{"id":116,"x":2280,"y":-44,"c":1,"n":"Eduardo","s":"Canet Manclús","b":"","d":"","q":true,"place":"","note":"","ref":"Arbre manuscrit de la família Talens · Enguix"},{"id":117,"x":1813,"y":-207,"c":1,"n":"Vicente","s":"Canet Manclús","b":"","d":"","q":true,"place":"","note":"","ref":"Arbre manuscrit de la família Talens · Enguix"},{"id":118,"x":2085,"y":-269,"c":1,"n":"Pepe","s":"Canet Manclús","b":"","d":"","q":true,"place":"","note":"","ref":"Arbre manuscrit de la família Talens · Enguix"},{"id":119,"x":2274,"y":743,"c":1,"n":"Tino","s":"Talens Talens","b":"","d":"","q":true,"place":"","note":"El nom també es podria llegir com a Rino.","ref":"Arbre manuscrit de la família Talens · Enguix"},{"id":120,"x":2180,"y":557,"c":1,"n":"María","s":"Talens Talens","b":"","d":"","q":true,"place":"","note":"","ref":"Arbre manuscrit de la família Talens · Enguix"},{"id":121,"x":1556,"y":567,"c":1,"n":"María","s":"García Talens","b":"","d":"","q":false,"place":"","note":"","ref":"Arbre manuscrit de la família Talens · Enguix"},{"id":122,"x":1702,"y":213,"c":1,"n":"Juanito","s":"García Talens","b":"","d":"","q":true,"place":"","note":"","ref":"Arbre manuscrit de la família Talens · Enguix"},{"id":123,"x":1894,"y":492,"c":1,"n":"Pepito","s":"García Talens","b":"","d":"","q":false,"place":"","note":"","ref":"Arbre manuscrit de la família Talens · Enguix"},{"id":124,"x":1370,"y":4,"c":1,"n":"Benigno","s":"García Galiana","b":"","d":"","q":true,"place":"","note":"","ref":"Arbre manuscrit de la família Talens · Enguix"},{"id":125,"x":1632,"y":-80,"c":1,"n":"Nom pendent","s":"García Galiana","b":"","d":"","q":true,"place":"","note":"En el cercle només es distingixen els cognoms.","ref":"Arbre manuscrit de la família Talens · Enguix"},{"id":126,"x":1146,"y":768,"c":1,"n":"Santiago","s":"Talens Chofre","b":"","d":"","q":true,"place":"","note":"","ref":"Arbre manuscrit de la família Talens · Enguix"},{"id":127,"x":818,"y":626,"c":1,"n":"Josefa","s":"Talens Chofre","b":"","d":"","q":true,"place":"","note":"","ref":"Arbre manuscrit de la família Talens · Enguix"},{"id":128,"x":1326,"y":418,"c":1,"n":"Eduardo","s":"Talens Escrihuela","b":"","d":"","q":true,"place":"","note":"","ref":"Arbre manuscrit de la família Talens · Enguix"},{"id":129,"x":1478,"y":589,"c":1,"n":"Consuelo","s":"Talens Escrihuela","b":"","d":"","q":true,"place":"","note":"","ref":"Arbre manuscrit de la família Talens · Enguix"},{"id":130,"x":1454,"y":808,"c":1,"n":"Santiago","s":"Talens Escrihuela","b":"","d":"","q":true,"place":"","note":"","ref":"Arbre manuscrit de la família Talens · Enguix"},{"id":131,"x":1274,"y":997,"c":1,"n":"Pepa","s":"Talens Escrihuela","b":"","d":"","q":true,"place":"","note":"","ref":"Arbre manuscrit de la família Talens · Enguix"},{"id":132,"x":1008,"y":949,"c":1,"n":"Paco","s":"Talens Escrihuela","b":"","d":"","q":true,"place":"","note":"","ref":"Arbre manuscrit de la família Talens · Enguix"},{"id":133,"x":598,"y":572,"c":1,"n":"Rosa Mari","s":"Juan Talens","b":"","d":"","q":true,"place":"","note":"","ref":"Arbre manuscrit de la família Talens · Enguix"},{"id":134,"x":1015,"y":547,"c":1,"n":"Pepita","s":"Juan Talens","b":"","d":"","q":false,"place":"","note":"","ref":"Arbre manuscrit de la família Talens · Enguix"},{"id":135,"x":151,"y":344,"c":1,"n":"Salvador","s":"Talens Mollà","b":"","d":"","q":false,"place":"","note":"","ref":"Arbre manuscrit de la família Talens · Enguix"},{"id":136,"x":40,"y":198,"c":1,"n":"Salvador","s":"Talens Escandell","b":"","d":"","q":true,"place":"","note":"","ref":"Arbre manuscrit de la família Talens · Enguix"},{"id":137,"x":276,"y":538,"c":1,"n":"Antonio","s":"Talens Escandell","b":"","d":"","q":true,"place":"","note":"","ref":"Arbre manuscrit de la família Talens · Enguix"},{"id":138,"x":119,"y":722,"c":1,"n":"Vicenta","s":"Talens Escandell","b":"","d":"","q":true,"place":"","note":"","ref":"Arbre manuscrit de la família Talens · Enguix"},{"id":142,"x":558,"y":16,"c":1,"n":"Emilia","s":"Talens Mollà","b":"","d":"","q":false,"place":"","note":"","ref":"Arbre manuscrit de la família Talens · Enguix"},{"id":143,"x":470,"y":-127,"c":1,"n":"Isabel","s":"Vercher Talens","b":"","d":"","q":true,"place":"","note":"","ref":"Arbre manuscrit de la família Talens · Enguix"},{"id":144,"x":718,"y":-290,"c":1,"n":"Joaquín","s":"Vercher Talens","b":"","d":"","q":true,"place":"","note":"","ref":"Arbre manuscrit de la família Talens · Enguix"},{"id":145,"x":717,"y":-126,"c":1,"n":"Vicente","s":"Vercher Talens","b":"","d":"","q":true,"place":"","note":"","ref":"Arbre manuscrit de la família Talens · Enguix"},{"id":146,"x":935,"y":-175,"c":1,"n":"Amparo","s":"Talens Mollà","b":"","d":"","q":false,"place":"","note":"","ref":"Arbre manuscrit de la família Talens · Enguix"},{"id":147,"x":1181,"y":-373,"c":1,"n":"Salvador","s":"Martínez Talens","b":"","d":"","q":true,"place":"","note":"","ref":"Arbre manuscrit de la família Talens · Enguix"},{"id":148,"x":1193,"y":-127,"c":1,"n":"Vicente","s":"Martínez Talens","b":"","d":"","q":true,"place":"","note":"","ref":"Arbre manuscrit de la família Talens · Enguix"},{"id":149,"x":1468,"y":-328,"c":1,"n":"Antonio","s":"Martínez Talens","b":"","d":"","q":true,"place":"","note":"","ref":"Arbre manuscrit de la família Talens · Enguix"},{"id":150,"x":951,"y":59,"c":1,"n":"Antonio","s":"Talens Mollà","b":"","d":"","q":true,"place":"","note":"","ref":"Arbre manuscrit de la família Talens · Enguix"},{"id":151,"x":1177,"y":96,"c":1,"n":"Pepita","s":"Talens","b":"","d":"","q":true,"place":"","note":"En el dibuix només es distingix un cognom.","ref":"Arbre manuscrit de la família Talens · Enguix"},{"id":152,"x":812,"y":329,"c":1,"n":"Pepita","s":"Talens Mollà","b":"","d":"","q":false,"place":"","note":"","ref":"Arbre manuscrit de la família Talens · Enguix"},{"id":153,"x":1114,"y":310,"c":1,"n":"Vicente","s":"Marchés Talens","b":"","d":"","q":true,"place":"","note":"El primer cognom és de lectura dubtosa.","ref":"Arbre manuscrit de la família Talens · Enguix"},{"id":154,"x":370,"y":970,"c":1,"n":"Inocencia","s":"Enguix Salom","b":"","d":"","q":false,"place":"","note":"","ref":"Arbre manuscrit de la família Talens · Enguix"},{"id":155,"x":614,"y":971,"c":1,"n":"Santiago","s":"Talens Escrihuela","b":"","d":"","q":false,"place":"","note":"","ref":"Arbre manuscrit de la família Talens · Enguix"},{"id":156,"x":602,"y":336,"c":1,"n":"Emilia","s":"Mollà Chofre","b":"","d":"","q":true,"place":"","note":"Nom anotat a mà al costat de Salvador Talens Enguix. Cal comprovar el segon cognom i la filiació.","ref":"Arbre manuscrit de la família Talens · Enguix"}],"links":[[3,4,"pair"],[3,1,"child"],[4,1,"child"],[3,7,"child"],[4,7,"child"],[3,8,"child"],[4,8,"child"],[3,9,"child"],[4,9,"child"],[3,10,"child"],[4,10,"child"],[5,6,"pair"],[5,2,"child"],[6,2,"child"],[5,11,"child"],[6,11,"child"],[5,12,"child"],[6,12,"child"],[1,2,"pair"],[1,17,"child"],[2,17,"child"],[1,15,"child"],[2,15,"child"],[1,18,"child"],[2,18,"child"],[15,16,"pair"],[15,23,"child"],[16,23,"child"],[15,25,"child"],[16,25,"child"],[23,24,"pair"],[23,26,"child"],[24,26,"child"],[23,27,"child"],[24,27,"child"],[23,28,"child"],[24,28,"child"],[11,13,"child"],[11,14,"child"],[17,19,"child"],[19,20,"child"],[18,21,"child"],[18,22,"child"],[25,30,"child"],[25,31,"child"],[21,32,"child"],[21,33,"child"],[22,34,"child"],[10,35,"child"],[10,36,"child"],[10,37,"child"],[10,38,"child"],[25,39,"child"],[39,40,"pair"],[25,41,"pair"],[9,42,"child"],[9,43,"child"],[9,44,"child"],[9,45,"child"],[9,46,"pair"],[45,47,"pair"],[17,48,"pair"],[7,49,"child"],[7,50,"child"],[8,51,"child"],[8,52,"child"],[19,53,"pair"],[19,54,"child"],[54,55,"pair"],[54,56,"child"],[55,56,"child"],[41,39,"child"],[41,30,"child"],[41,31,"child"],[46,44,"child"],[46,42,"child"],[46,45,"child"],[46,43,"child"],[53,54,"child"],[53,20,"child"],[48,19,"child"],[18,57,"pair"],[57,21,"child"],[57,22,"child"],[22,58,"pair"],[58,34,"child"],[22,59,"child"],[58,59,"child"],[12,60,"child"],[12,61,"child"],[11,62,"child"],[28,63,"pair"],[21,64,"pair"],[28,65,"child"],[63,65,"child"],[28,66,"child"],[63,66,"child"],[67,27,"pair"],[64,33,"child"],[64,32,"child"],[27,68,"child"],[67,68,"child"],[27,69,"child"],[67,69,"child"],[30,70,"pair"],[30,71,"child"],[70,71,"child"],[30,72,"child"],[70,72,"child"],[31,73,"pair"],[154,155,"pair"],[105,156,"pair"],[154,101,"child"],[154,102,"child"],[154,103,"child"],[154,104,"child"],[154,105,"child"],[154,106,"child"],[155,101,"child"],[155,102,"child"],[155,103,"child"],[155,104,"child"],[155,105,"child"],[155,106,"child"],[106,107,"child"],[106,110,"child"],[107,108,"child"],[107,109,"child"],[110,111,"child"],[110,112,"child"],[110,113,"child"],[110,114,"child"],[101,115,"child"],[115,116,"child"],[115,117,"child"],[115,118,"child"],[102,119,"child"],[102,120,"child"],[103,121,"child"],[103,122,"child"],[103,123,"child"],[122,124,"child"],[122,125,"child"],[104,126,"child"],[104,127,"child"],[126,128,"child"],[126,129,"child"],[126,130,"child"],[126,131,"child"],[126,132,"child"],[127,133,"child"],[127,134,"child"],[105,135,"child"],[105,16,"child"],[105,142,"child"],[105,146,"child"],[105,150,"child"],[105,152,"child"],[156,135,"child"],[156,16,"child"],[156,142,"child"],[156,146,"child"],[156,150,"child"],[156,152,"child"],[135,136,"child"],[135,137,"child"],[135,138,"child"],[142,143,"child"],[142,144,"child"],[142,145,"child"],[146,147,"child"],[146,148,"child"],[146,149,"child"],[150,151,"child"],[152,153,"child"]],"labels":["Pachés · Juan","Talens · Enguix","Descendència","Blava","Ocre","Marró"],"colors":["#b34435","#247356","#614979","#366d95","#95631e","#7c5148"],"art":false,"scheme":"iaios","auto":true,"gap":26,"size":100}],"active":2}</script>
 <script>
@@ -363,21 +371,271 @@ const source=document.documentElement.outerHTML;
 
 let colors;const originalColors=['#b34435','#247356','#614979','#366d95','#95631e','#7c5148'],labels=['Pachés','Juan','Descendència','Blava','Ocre','Marró'];
 const seed=JSON.parse($('seed').textContent);
-const translations={
-ca:{add:'Afegir familiar',file:'Fitxer',view:'Vista',colors:'Colors',search:'Busca un familiar…',empty:'Prem «Afegir familiar» per a començar',newTree:'El meu arbre',helpTitle:'Com funciona Arrels',ok:'Entés',welcomeTitle:'Benvingut/da a Arrels',welcome:'<p>Aquesta versió és per a compartir-la: cada persona pot crear el seu propi arbre familiar.</p><p>Comença amb les dades d’exemple dels avis i afegeix familiars prement <b>Afegir familiar</b>. Quan relaciones un fill o filla amb els seus progenitors, el nom de la branca es proposa automàticament amb els primers cognoms i el color canvia en cada branca nova.</p><p>Els canvis es guarden en este navegador. Usa <b>Fitxer → Guarda una còpia JSON</b> per a conservar-la o passar-la a un altre dispositiu.</p>'},
-es:{add:'Añadir familiar',file:'Archivo',view:'Vista',colors:'Colores',search:'Busca un familiar…',empty:'Pulsa «Añadir familiar» para empezar',newTree:'Mi árbol',helpTitle:'Cómo funciona Arrels',ok:'Entendido',welcomeTitle:'Bienvenido/a a Arrels',welcome:'<p>Esta versión está pensada para compartirla: cada persona puede crear su propio árbol familiar.</p><p>Empieza con los datos de ejemplo de los abuelos y añade familiares pulsando <b>Añadir familiar</b>. Cuando relaciones un hijo o hija con sus progenitores, el nombre de la rama se propone automáticamente con los primeros apellidos y el color cambia en cada rama nueva.</p><p>Los cambios se guardan en este navegador. Usa <b>Archivo → Guardar una copia JSON</b> para conservarla o pasarla a otro dispositivo.</p>'},
-fr:{add:'Ajouter un membre',file:'Fichier',view:'Vue',colors:'Couleurs',search:'Rechercher un membre…',empty:'Cliquez sur « Ajouter un membre » pour commencer',newTree:'Mon arbre',helpTitle:'Comment fonctionne Arrels',ok:'Compris',welcomeTitle:'Bienvenue dans Arrels',welcome:'<p>Cette version est conçue pour être partagée : chacun peut créer son propre arbre généalogique.</p><p>Commencez avec les exemples des grands-parents et ajoutez des membres avec <b>Ajouter un membre</b>. Lorsque vous reliez un enfant à ses parents, le nom de la branche est proposé automatiquement à partir des premiers noms de famille et une nouvelle couleur est choisie pour chaque branche.</p><p>Les changements sont enregistrés dans ce navigateur. Utilisez <b>Fichier → Enregistrer une copie JSON</b> pour la conserver ou la transférer sur un autre appareil.</p>'}
+// Cada entrada conté el text en valencià, castellà i francés, en este ordre.
+const messages={
+  language:['Idioma','Idioma','Langue'],
+  trees:['Arbres familiars','Árboles familiares','Arbres généalogiques'],
+  switchTree:['Canvia d’arbre','Cambiar de árbol','Changer d’arbre'],
+  rename:['Canvia el títol i els colors','Cambiar el título y los colores','Modifier le titre et les couleurs'],
+  search:['Busca un familiar…','Buscar un familiar…','Rechercher un proche…'],
+  add:['Afegir familiar','Añadir familiar','Ajouter un proche'],
+  file:['Fitxer','Archivo','Fichier'],
+  allTabs:['Totes les pestanyes','Todas las pestañas','Tous les onglets'],
+  portable:['Guarda l’HTML complet','Guardar el HTML completo','Enregistrer le fichier HTML complet'],
+  backup:['Guarda una còpia JSON','Guardar una copia JSON','Enregistrer une copie JSON'],
+  load:['Obri una còpia JSON','Abrir una copia JSON','Ouvrir une copie JSON'],
+  currentTab:['Pestanya actual','Pestaña actual','Onglet actif'],
+  single:['Guarda només este arbre','Guardar solo este árbol','Enregistrer cet arbre uniquement'],
+  vector:['Descarrega en SVG','Descargar en SVG','Télécharger au format SVG'],
+  print:['Imprimix o guarda en PDF','Imprimir o guardar en PDF','Imprimer ou enregistrer en PDF'],
+  addTab:['Afig una pestanya nova','Añadir una pestaña nueva','Ajouter un onglet'],
+  reset:['Recupera la versió inicial','Restaurar la versión inicial','Rétablir la version initiale'],
+  closeTab:['Lleva esta pestanya','Quitar esta pestaña','Supprimer cet onglet'],
+  board:['Arbre genealògic interactiu','Árbol genealógico interactivo','Arbre généalogique interactif'],
+  view:['Vista','Vista','Affichage'],
+  viewOptions:['Opcions de vista','Opciones de vista','Options d’affichage'],
+  colors:['Colors','Colores','Couleurs'],
+  palette:['Colors i noms de les branques','Colores y nombres de las ramas','Couleurs et noms des branches'],
+  auto:['Separació automàtica','Separación automática','Espacement automatique'],
+  gap:['Espai entre cercles','Espacio entre círculos','Espace entre les cercles'],
+  near:['Poc','Poco','Faible'],
+  normal:['Normal','Normal','Normal'],
+  wide:['Ample','Amplio','Grand'],
+  wider:['Molt ample','Muy amplio','Très grand'],
+  size:['Mida de la lletra','Tamaño de letra','Taille du texte'],
+  readable:['Acosta per a llegir','Acercar para leer','Agrandir pour lire'],
+  fit:['Enquadra tot l’arbre','Encuadrar todo el árbol','Afficher tout l’arbre'],
+  dates:['Mostra les dates','Mostrar las fechas','Afficher les dates'],
+  leaves:['Mostra les fulles','Mostrar las hojas','Afficher les feuilles'],
+  marks:['Marca les fitxes per revisar','Marcar las fichas por revisar','Signaler les fiches à vérifier'],
+  lock:['Bloqueja les posicions','Bloquear las posiciones','Verrouiller les positions'],
+  pending:['Fitxes per revisar','Fichas por revisar','Fiches à vérifier'],
+  all:['Tots els familiars','Todos los familiares','Toute la famille'],
+  undo:['Desfés (Ctrl+Z)','Deshacer (Ctrl+Z)','Annuler (Ctrl+Z)'],
+  redo:['Refés (Ctrl+Y)','Rehacer (Ctrl+Y)','Rétablir (Ctrl+Y)'],
+  pinch:['Separa dos dits per a acostar-te','Separa dos dedos para acercarte','Écartez deux doigts pour agrandir'],
+  tap:['o prem un cercle per a editar-lo.','o pulsa un círculo para editarlo.','ou touchez un cercle pour le modifier.'],
+  center:['Centra la vista en Concha i José','Centrar la vista en Concha y José','Centrer sur Concha et José'],
+  grandparents:['Els iaios','Los abuelos','Grands-parents'],
+  zoomOut:['Allunya','Alejar','Réduire'],
+  zoomIn:['Acosta','Acercar','Agrandir'],
+  actualSize:['Torna al 100 %','Volver al 100 %','Revenir à 100 %'],
+  help:['Com funciona','Cómo funciona','Aide'],
+  close:['Tanca','Cerrar','Fermer'],
+  cancel:['Cancel·la','Cancelar','Annuler'],
+  save:['Guarda','Guardar','Enregistrer'],
+  confirm:['D’acord','Aceptar','Valider'],
+  ok:['Entés','Entendido','Compris'],
+  direct:['Línia directa','Línea directa','Ligne directe'],
+  family:['Tota la família','Toda la familia','Toute la famille'],
+  showFamily:['Mostra tota la família','Mostrar toda la familia','Afficher toute la famille'],
+  showLine:['Mostra els iaios, els avantpassats i la descendència amb les parelles','Mostrar a los abuelos, sus antepasados y sus descendientes con sus parejas','Afficher les grands-parents, leurs ascendants et leurs descendants avec leurs conjoints'],
+  saved:['Guardat al navegador','Guardado en el navegador','Enregistré dans le navigateur'],
+  download:['Descarrega una còpia','Descarga una copia','Téléchargez une copie'],
+  storageError:['No es pot guardar ací. Usa Fitxer → Guarda una còpia JSON.','No se puede guardar aquí. Usa Archivo → Guardar una copia JSON.','Enregistrement impossible ici. Choisissez Fichier → Enregistrer une copie JSON.'],
+  onePerson:['1 familiar','1 familiar','1 personne'],
+  people:['{0} familiars','{0} familiares','{0} personnes'],
+  colorTip:['Canvia el color de la branca','Cambiar el color de la rama','Modifier la couleur de la branche'],
+  couple:['Parella','Pareja','Couple'],
+  born:['n. ','n. ','° '],
+  review:['Per revisar','Por revisar','À vérifier'],
+  relatives:['Familiars','Familiares','Membres de la famille'],
+  noResults:['No hi ha cap coincidència.','No hay coincidencias.','Aucun résultat.'],
+  closeBeforeSearch:['Guarda o tanca la fitxa abans de buscar.','Guarda o cierra la ficha antes de buscar.','Enregistrez ou fermez la fiche avant la recherche.'],
+  empty:['Prem «Afegir familiar» per a començar','Pulsa «Añadir familiar» para empezar','Cliquez sur « Ajouter un proche » pour commencer'],
+  newTree:['El meu arbre','Mi árbol','Mon arbre'],
+  helpTitle:['Com funciona Arrels','Cómo funciona Arrels','Comment utiliser Arrels'],
+  welcomeTitle:['Et donem la benvinguda a Arrels','Te damos la bienvenida a Arrels','Bienvenue dans Arrels'],
+  welcome:[
+    '<p>Pots explorar els arbres d’exemple o crear el teu amb <b>Fitxer → Afig una pestanya nova</b>. Després, prem <b>Afegir familiar</b>.</p><p>Quan afiges un fill o filla, Arrels usa el primer cognom de cada progenitor per a donar nom a la branca i tria un color per a cada branca nova.</p><p>Els canvis es guarden en este navegador. Amb <b>Fitxer → Guarda una còpia JSON</b> pots conservar-los o portar-los a un altre dispositiu.</p>',
+    '<p>Puedes explorar los árboles de ejemplo o crear el tuyo con <b>Archivo → Añadir una pestaña nueva</b>. Después, pulsa <b>Añadir familiar</b>.</p><p>Al añadir un hijo o una hija, Arrels usa el primer apellido de cada progenitor para dar nombre a la rama y elige un color para cada rama nueva.</p><p>Los cambios se guardan en este navegador. Con <b>Archivo → Guardar una copia JSON</b> puedes conservarlos o llevarlos a otro dispositivo.</p>',
+    '<p>Explorez les arbres proposés en exemple ou créez le vôtre avec <b>Fichier → Ajouter un onglet</b>. Cliquez ensuite sur <b>Ajouter un proche</b>.</p><p>Quand vous ajoutez un enfant, Arrels utilise le premier nom de famille de chaque parent pour nommer la branche et attribue une couleur à chaque nouvelle branche.</p><p>Les modifications sont enregistrées dans ce navigateur. Utilisez <b>Fichier → Enregistrer une copie JSON</b> pour les conserver ou les transférer sur un autre appareil.</p>'
+  ],
+  helpText:[
+    '<p>Prem un cercle per a editar la fitxa o vincular familiars. Arrossega’l per a moure’l. Les anelles indiquen una parella i el signe <b>?</b> marca una fitxa per revisar. En <b>Colors</b> pots canviar el títol de l’arbre, els noms i els colors de les branques.</p>',
+    '<p>Pulsa un círculo para editar la ficha o vincular familiares. Arrástralo para moverlo. Los anillos indican una pareja y el signo <b>?</b> marca una ficha por revisar. En <b>Colores</b> puedes cambiar el título del árbol, los nombres y los colores de las ramas.</p>',
+    '<p>Cliquez sur un cercle pour modifier la fiche ou ajouter un lien de parenté. Faites-le glisser pour le déplacer. Les anneaux indiquent un couple et le signe <b>?</b> une fiche à vérifier. Dans <b>Couleurs</b>, vous pouvez modifier le titre de l’arbre, le nom et la couleur des branches.</p>'
+  ],
+  child:['Fill o filla','Hijo o hija','Enfant'],
+  parent:['Pare o mare','Padre o madre','Parent'],
+  pair:['Parella','Pareja','Conjoint ou conjointe'],
+  sib:['Germà o germana','Hermano o hermana','Frère ou sœur'],
+  other:['Vincle per concretar','Vínculo por concretar','Lien à préciser'],
+  relationship:['Parentiu de la fitxa que edites','Parentesco de la persona de esta ficha','Lien de la personne de cette fiche avec le proche choisi'],
+  relative:['Familiar de referència','Familiar de referencia','Proche de référence'],
+  second:['Altre progenitor','Otro progenitor','Autre parent'],
+  unspecified:['Sense especificar','Sin especificar','Non précisé'],
+  duplicate:['Ja hi ha un vincle entre estes dos persones.','Ya hay un vínculo entre estas dos personas.','Ces deux personnes sont déjà liées.'],
+  cycle:['El vincle faria que una persona fora avantpassada d’ella mateixa.','El vínculo haría que una persona fuera antepasada de sí misma.','Ce lien ferait d’une personne son propre ancêtre.'],
+  unlink:['Desvincula','Desvincular','Supprimer le lien'],
+  addRelative:['Afegir un familiar nou','Añadir un nuevo familiar','Ajouter un nouveau proche'],
+  connect:['Vincula una fitxa existent','Vincular una ficha existente','Associer une fiche existante'],
+  attach:['Aplica el vincle','Aplicar el vínculo','Créer le lien'],
+  card:['Fitxa familiar','Ficha familiar','Fiche individuelle'],
+  insert:['Afig a l’arbre','Añadir al árbol','Ajouter à l’arbre'],
+  name:['Nom','Nombre','Prénom'],
+  nameHint:['Nom o malnom','Nombre o apodo','Prénom ou surnom'],
+  surname:['Cognoms','Apellidos','Nom de famille'],
+  birth:['Naixement','Nacimiento','Naissance'],
+  death:['Defunció','Defunción','Décès'],
+  dateHint:['Any o data','Año o fecha','Année ou date'],
+  place:['Lloc de naixement','Lugar de nacimiento','Lieu de naissance'],
+  flag:['Pendent de revisar','Pendiente de revisión','À vérifier'],
+  linked:['Familiars vinculats','Familiares vinculados','Proches liés à cette fiche'],
+  docs:['Documentació','Documentación','Documentation'],
+  reference:['Font o referència','Fuente o referencia','Source ou référence'],
+  sourceHint:['Arxiu, llibre, foli…','Archivo, libro, folio…','Archives, ouvrage, page…'],
+  notes:['Notes','Notas','Notes'],
+  notesHint:['Records, malnoms, llocs on va viure…','Recuerdos, apodos, lugares donde vivió…','Souvenirs, surnoms, lieux de vie…'],
+  required:['Ompli este camp.','Rellena este campo.','Veuillez remplir ce champ.'],
+  enterName:['Escriu el nom.','Escribe el nombre.','Saisissez un prénom.'],
+  enterBranch:['Posa un nom a la branca.','Pon un nombre a la rama.','Donnez un nom à la branche.'],
+  added:['Familiar afegit. Arrossega el cercle per a col·locar-lo.','Familiar añadido. Arrastra el círculo para colocarlo.','Proche ajouté. Faites glisser le cercle pour le positionner.'],
+  updated:['Fitxa actualitzada','Ficha actualizada','Fiche mise à jour'],
+  discardTitle:['Descartem els canvis?','¿Descartar los cambios?','Abandonner les modifications ?'],
+  unsaved:['La fitxa té canvis sense guardar.','La ficha tiene cambios sin guardar.','La fiche contient des modifications non enregistrées.'],
+  discard:['Descarta','Descartar','Abandonner'],
+  editMore:['Continua editant','Seguir editando','Continuer la modification'],
+  remove:['Elimina la fitxa','Eliminar la ficha','Supprimer la fiche'],
+  removeText:['Vols llevar de l’arbre <b>{0}</b> i els seus vincles? La resta de familiars es conservaran.','¿Quieres quitar del árbol a <b>{0}</b> y sus vínculos? Se conservarán los demás familiares.','Supprimer <b>{0}</b> et ses liens de parenté de l’arbre ? Les autres membres de la famille seront conservés.'],
+  delete:['Elimina','Eliminar','Supprimer'],
+  branch:['Branca','Rama','Branche'],
+  newBranch:['Branca nova','Nueva rama','Nouvelle branche'],
+  branchName:['Nom de la branca','Nombre de la rama','Nom de la branche'],
+  branchHint:['Primer cognom dels progenitors','Primer apellido de los progenitores','Premier nom de famille de chaque parent'],
+  branchColor:['Color de la branca','Color de la rama','Couleur de la branche'],
+  suggestion:['El nom es proposa a partir dels primers cognoms dels progenitors. El pots editar.','El nombre se propone a partir del primer apellido de cada progenitor. Puedes editarlo.','Le nom proposé reprend le premier nom de famille de chaque parent. Vous pouvez le modifier.'],
+  applyTo:['Aplica la branca a','Aplicar la rama a','Appliquer la branche à'],
+  onlyOne:['Només esta persona','Solo esta persona','Cette personne uniquement'],
+  descendants:['Esta persona i la descendència','Esta persona y sus descendientes','Cette personne et ses descendants'],
+  withPartners:['També les parelles de tots ells','También las parejas de todos ellos','Inclure aussi leurs conjoints'],
+  countChange:['Canviarà la branca de {0} persones.','Se cambiará la rama de {0} personas.','{0} personnes changeront de branche.'],
+  closeBeforeColors:['Guarda o tanca la fitxa per a editar els colors.','Guarda o cierra la ficha para editar los colores.','Enregistrez ou fermez la fiche pour modifier les couleurs.'],
+  colorsTitle:['Colors i branques','Colores y ramas','Couleurs et branches'],
+  treeTitle:['Títol de l’arbre','Título del árbol','Titre de l’arbre'],
+  paintHelp:['Prem un color per a canviar-lo en tota la branca. Pots editar també el nom.','Pulsa un color para cambiarlo en toda la rama. También puedes editar el nombre.','Cliquez sur une couleur pour la modifier dans toute la branche. Vous pouvez aussi modifier son nom.'],
+  restoreColors:['Colors inicials','Colores iniciales','Couleurs initiales'],
+  colorsSaved:['Colors i branques guardats','Colores y ramas guardados','Couleurs et branches enregistrées'],
+  newTab:['Pestanya nova','Nueva pestaña','Nouvel onglet'],
+  create:['Crea','Crear','Créer'],
+  tabLimit:['No caben més pestanyes en esta còpia.','No caben más pestañas en esta copia.','Cette copie ne peut plus contenir d’autres onglets.'],
+  resetTitle:['Recupera la versió inicial d’esta pestanya','Restaurar la versión inicial de esta pestaña','Rétablir la version initiale de cet onglet'],
+  resetText:['Se substituirà l’arbre que tens obert. Pots desfer el canvi mentre estiga oberta la sessió.','Se sustituirá el árbol que tienes abierto. Puedes deshacer el cambio durante esta sesión.','L’arbre ouvert sera remplacé. Vous pourrez annuler cette action pendant la session.'],
+  continue:['Continua','Continuar','Continuer'],
+  restoreTitle:['Recupera la còpia completa','Restaurar la copia completa','Restaurer la copie complète'],
+  restoreText:['Nombre de pestanyes de la còpia: {0}. Se substituiran totes les pestanyes actuals i el seu historial de canvis. Guarda abans una còpia si vols conservar-les.','Número de pestañas de la copia: {0}. Se sustituirán todas las pestañas actuales y su historial de cambios. Guarda antes una copia si quieres conservarlas.','Nombre d’onglets dans la copie : {0}. Tous les onglets actuels et leur historique seront remplacés. Enregistrez une copie au préalable pour les conserver.'],
+  restore:['Recupera','Restaurar','Restaurer'],
+  loaded:['Arbre obert en una pestanya nova.','Árbol abierto en una pestaña nueva.','Arbre ouvert dans un nouvel onglet.'],
+  invalid:['No s’ha pogut obrir. Tria una còpia JSON vàlida d’Arrels.','No se ha podido abrir. Elige una copia JSON válida de Arrels.','Ouverture impossible. Choisissez une copie JSON valide d’Arrels.'],
+  removeTab:['Lleva la pestanya','Quitar la pestaña','Supprimer l’onglet'],
+  removeTabText:['Es llevarà «{0}» ({1}). Si vols conservar les fitxes, cancel·la i tria «Guarda només este arbre».','Se quitará «{0}» ({1}). Si quieres conservar las fichas, cancela y elige «Guardar solo este árbol».','L’onglet « {0} » sera supprimé ({1}). Pour conserver les fiches, annulez et choisissez « Enregistrer cet arbre uniquement ».'],
+  numberedBranch:['Branca {0}','Rama {0}','Branche {0}'],
+  maternal:['Arbre matern','Árbol materno','Arbre maternel'],
+  homeTitle:['Concha i José','Concha y José','Concha et José'],
+  familyTree:['Arbre familiar','Árbol familiar','Arbre familial'],
+  red:['Roja','Roja','Rouge'],
+  green:['Verda','Verde','Verte'],
+  purple:['Morada','Morada','Violette'],
+  blue:['Blava','Azul','Bleue'],
+  ochre:['Ocre','Ocre','Ocre'],
+  brown:['Marró','Marrón','Marron'],
+  offspring:['Descendència','Descendencia','Descendance'],
+  secondGen:['Segona generació','Segunda generación','Deuxième génération'],
+  thirdGen:['Tercera generació','Tercera generación','Troisième génération'],
+  married:['Casats','Casados','Mariés'],
+  son:['Fill','Hijo','Fils'],
+  daughter:['Filla','Hija','Fille'],
+  unknownName:['Nom pendent','Nombre pendiente','Prénom à préciser'],
+  drawing:['Dibuix familiar · Arbre matern','Dibujo familiar · Árbol materno','Dessin de famille · Arbre maternel'],
+  manuscript:['Arbre manuscrit de la família Talens · Enguix','Árbol manuscrito de la familia Talens · Enguix','Arbre manuscrit de la famille Talens · Enguix'],
+  noteSurname:['En el cercle només es distingixen els cognoms.','En el círculo solo se distinguen los apellidos.','Seuls les noms de famille sont lisibles dans le cercle.'],
+  noteRino:['El nom també es podria llegir com a Rino.','El nombre también podría leerse como Rino.','Le prénom pourrait aussi se lire Rino.'],
+  noteCheck:['Comprova el segon cognom i la possible coincidència amb la fitxa de José Talens Moya de l’arbre matern.','Comprueba el segundo apellido y la posible coincidencia con la ficha de José Talens Moya del árbol materno.','Vérifiez le deuxième nom de famille et la correspondance éventuelle avec la fiche de José Talens Moya dans l’arbre maternel.'],
+  noteMatch:['Possible coincidència amb {0} de l’arbre matern.','Posible coincidencia con {0} del árbol materno.','Il pourrait s’agir de {0} dans l’arbre maternel.'],
+  noteSingle:['En el dibuix només es distingix un cognom.','En el dibujo solo se distingue un apellido.','Un seul nom de famille est lisible sur le dessin.'],
+  noteDoubt:['El primer cognom és de lectura dubtosa.','La lectura del primer apellido es dudosa.','La lecture du premier nom de famille est incertaine.'],
+  noteWritten:['Nom anotat a mà al costat de Salvador Talens Enguix. Cal comprovar el segon cognom i la filiació.','Nombre anotado a mano junto a Salvador Talens Enguix. Hay que comprobar el segundo apellido y la filiación.','Prénom écrit à la main à côté de Salvador Talens Enguix. Le deuxième nom de famille et la filiation sont à vérifier.'],
+  noteConfirmed:['Segon cognom confirmat per la família. En la primera transcripció de l’arbre matern figurava com a Moya.','Segundo apellido confirmado por la familia. En la primera transcripción del árbol materno figuraba como Moya.','Deuxième nom de famille confirmé par la famille. La première transcription de l’arbre maternel indiquait Moya.'],
+  noteAlias:['En el dibuix de Talens · Enguix figura com a Pepe Talens Pachés.','En el dibujo de Talens · Enguix figura como Pepe Talens Pachés.','Sur le dessin de Talens · Enguix, il apparaît sous le nom de Pepe Talens Pachés.']
 };
-let language=localStorage.getItem('arrels:v5:language')||'ca';
-const tr=()=>translations[language]||translations.ca;
-function applyLanguage(){
-let t=tr();document.documentElement.lang=language==='ca'?'ca-valencia':language;
-$('language').value=language;$('add').querySelector('span').textContent=t.add;$('file').querySelector('span').textContent=t.file;$('viewBtn').querySelector('span').textContent=t.view;$('palette').querySelector('span').textContent=t.colors;$('query').placeholder=t.search;$('query').setAttribute('aria-label',t.search);
+const locales=['ca','es','fr'];
+function preference(key){
+  try{return localStorage.getItem('arrels:v5:'+key)}catch{return null}
 }
-function showWelcome(){if(localStorage.getItem('arrels:v5:welcome'))return;msg(tr().welcomeTitle,tr().welcome,tr().ok,'').then(()=>localStorage.setItem('arrels:v5:welcome','1'))}
+function setPreference(key,value){
+  try{localStorage.setItem('arrels:v5:'+key,value)}catch{} // L’arbre mostra el seu propi avís si no es pot guardar.
+}
+let language=[preference('language'),document.documentElement.lang.split('-')[0],'ca'].find(l=>locales.includes(l));
+function txt(key,...values){
+  return messages[key][locales.indexOf(language)].replace(/\{(\d+)\}/g,(_,i)=>values[i])
+}
+function personCount(n){return n===1?txt('onePerson'):txt('people',n)}
+function applyLanguage(){
+  document.documentElement.lang=language==='ca'?'ca-valencia':language;
+  $('language').value=language;
+  for(const node of document.querySelectorAll('[data-i18n]'))node.textContent=txt(node.dataset.i18n);
+  for(const [key,attr] of [['tip','title'],['label','aria-label'],['placeholder','placeholder']]){
+    for(const node of document.querySelectorAll('[data-'+key+']'))node.setAttribute(attr,txt(node.dataset[key]));
+  }
+}
+function changeLanguage(value){
+  language=value;setPreference('language',value);
+  hideMenus();$('toast').hidden=true;$('results').replaceChildren();
+  applyLanguage();refresh();fit()
+}
+function showWelcome(){
+  if(preference('welcome')||$('modal').open)return;
+  const done=msg(txt('welcomeTitle'),'<div id="intro">'+txt('welcome')+'</div>',txt('ok'),'');
+  const picker=$('language').cloneNode(true);
+  picker.id='introLanguage';picker.value=language;$('body').prepend(picker);
+  picker.onchange=()=>{
+    changeLanguage(picker.value);
+    $('dialogTitle').textContent=txt('welcomeTitle');$('intro').innerHTML=txt('welcome');$('yes').textContent=txt('ok')
+  };
+  done.then(()=>setPreference('welcome','1'))
+}
+document.addEventListener('invalid',e=>{
+  if(e.target.validity?.valueMissing)e.target.setCustomValidity(txt('required'))
+},true);
+document.addEventListener('input',e=>{if(e.target.validity?.customError)e.target.setCustomValidity('')});
+
+// Traduïm els textos de mostra en pantalla. Els fitxers JSON mantenen les dades originals.
+function displayTitle(o){
+  if(o.uid==='arrels-v5-full-2026-12-22'&&o.title===messages.maternal[0])return txt('maternal');
+  if(o.scheme==='iaios'&&o.title===messages.homeTitle[0])return txt('homeTitle');
+  if(!o.scheme&&!o.uid&&messages.newTree.includes(o.title))return txt('newTree');
+  return o.title===messages.familyTree[0]?txt('familyTree'):o.title
+}
+const labelKeys=['red','green','purple','blue','ochre','brown','offspring','secondGen','thirdGen','married'];
+function branchLabel(value,index){
+  const key=labelKeys.find(k=>messages[k][0]===value);
+  if(key&&(index<6||key==='married'&&index===7&&tree.uid==='arrels-v5-full-2026-12-22'))return txt(key);
+  const number=/^Branca (\d+)$/.exec(value);
+  return number?txt('numberedBranch',number[1]):value
+}
+const exampleKeys={
+  n:['son','daughter','unknownName'],
+  ref:['drawing','manuscript'],
+  note:['noteSurname','noteRino','noteCheck','noteSingle','noteDoubt','noteWritten','noteConfirmed','noteAlias']
+};
+function personText(p,field){
+  const value=p[field];
+  if(!value||!exampleKeys[field]||language==='ca')return value;
+  const sample=seed.trees.find(t=>tree.scheme?t.scheme===tree.scheme:tree.uid&&tree.uid===t.uid);
+  if(!sample||!sample.people.some(q=>q.id===p.id&&q[field]===value))return value;
+  const key=exampleKeys[field].find(k=>messages[k][0]===value);
+  if(key)return txt(key);
+  if(field==='ref'&&value===messages.drawing[0]+' · '+messages.manuscript[0])return txt('drawing')+' · '+txt('manuscript');
+  if(field==='note'){
+    for(const name of ['José Talens Pachés','Juan Talens Pachés']){
+      if(value===messages.noteMatch[0].replace('{0}',name))return txt('noteMatch',name)
+    }
+  }
+  return value
+}
 const key='arrels:v5:'+location.pathname+':'+(seed.uid||'base');
 let tree,back=[],forward=[],edit=null,sel=null,scale=1,tx=0,ty=0,dirty=false,storageOK=false;
-const copy=o=>JSON.parse(JSON.stringify(o)), get=id=>tree.people.find(p=>p.id===Number(id)),full=p=>[p.n,p.s].filter(Boolean).join(' ');
+const copy=o=>JSON.parse(JSON.stringify(o)), get=id=>tree.people.find(p=>p.id===Number(id)),full=p=>[personText(p,'n'),p.s].filter(Boolean).join(' ');
 const validColor=v=>typeof v==='string'&&/^#[a-f0-9]{6}$/i.test(v);
 function settings(o){
 if(!Array.isArray(o.labels)||o.labels.length<6||o.labels.length>128||o.labels.some(x=>typeof x!=='string'))o.labels=labels.slice();
@@ -409,7 +667,7 @@ activate(book.active)}
 function activate(i){book.active=i;tree=book.trees[i];back=slots[i].back;forward=slots[i].forward}
 initSlots();slots.forEach((s,i)=>{if(seed.trees[i]&&book.trees[i].scheme===seed.trees[i].scheme&&book.trees[i].uid===seed.trees[i].uid)s.original=copy(seed.trees[i])});
 function tabs(){
-$('tabList').innerHTML=book.trees.map((t,i)=>'<button role="tab" data-tab="'+i+'" aria-selected="'+(i===book.active)+'" title="'+esc(t.title)+'"><span>'+esc(t.title)+'</span><small>'+t.people.length+'</small></button>').join('');
+$('tabList').innerHTML=book.trees.map((t,i)=>'<button role="tab" data-tab="'+i+'" aria-selected="'+(i===book.active)+'" title="'+esc(displayTitle(t))+'"><span>'+esc(displayTitle(t))+'</span><small>'+t.people.length+'</small></button>').join('');
 let el=$('tabList').querySelector('[aria-selected=true]'),l=$('tabList');
 if(el.offsetLeft<l.scrollLeft||el.offsetLeft+el.offsetWidth>l.scrollLeft+l.clientWidth)l.scrollLeft=el.offsetLeft-l.clientWidth/2+el.offsetWidth/2;
 $('reset').disabled=!slots[book.active]?.original;
@@ -424,19 +682,19 @@ if(view&&view.w===board.clientWidth&&view.h===board.clientHeight){({tx,ty,scale}
 $('tabList').onclick=e=>{let b=e.target.closest('[data-tab]');if(b)switchTab(+b.dataset.tab)};
 $('tabList').onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();switchTab((book.active+(e.key==='ArrowRight'?1:-1)+book.trees.length)%book.trees.length);$('tabList').querySelector('[aria-selected=true]').focus()}};
 function appendTab(t){
-if(book.trees.length>=100)return toast('No caben més pestanyes en esta còpia.');
+if(book.trees.length>=100)return toast(txt('tabLimit'));
 book.trees.push(t);slots.push({back:[],forward:[],original:copy(t),view:null});switchTab(book.trees.length-1)}
 
 let timer;
 function toast(t){clearTimeout(timer);$('toast').hidden=false;$('toast').textContent=t;timer=setTimeout(()=>$('toast').hidden=true,3500)}
 function persist(){book.trees[book.active]=tree;tabs();try{localStorage.setItem(key,JSON.stringify(book));storageOK=true}catch{storageOK=false}
-$('saved').textContent=storageOK?'Guardat al navegador':'Descarrega una còpia';
+$('saved').textContent=storageOK?txt('saved'):txt('download');
 $('status').querySelector('.i').style.display=storageOK?'':'none';
-if(!storageOK){$('saved').className='warn';toast('No es pot guardar ací. Usa Fitxer → Guarda una còpia JSON.')}}
+if(!storageOK){$('saved').className='warn';toast(txt('storageError'))}}
 function record(){back.push(copy(tree));if(back.length>60)back.shift();forward=[]}
-function refresh(){if(!joined())direct=false;updateMode();settings(tree);colors=tree.colors;$('auto').checked=tree.auto;$('gap').value=tree.gap;$('gap').disabled=!tree.auto;$('size').value=tree.size;draw();persist();$('undo').disabled=!back.length;$('redo').disabled=!forward.length;$('title').textContent=tree.title;document.title=tree.title+' · Arrels';
-$('summary').textContent=tree.people.length+' familiars';
-$('legend').innerHTML=tree.labels.map((v,i)=>tree.people.some(p=>p.c===i)?'<button title="Canvia el color de la branca" data-color="'+i+'"><b class="dot" style="background:'+colors[i]+'"></b>'+esc(v)+'</button>':'').join('')+'<span class="couple"><svg width="23" height="16" viewBox="-20 -14 40 28">'+rings(0,0)+'</svg>Parella</span>';
+function refresh(){if(!joined())direct=false;updateMode();settings(tree);colors=tree.colors;$('auto').checked=tree.auto;$('gap').value=tree.gap;$('gap').disabled=!tree.auto;$('size').value=tree.size;draw();persist();$('undo').disabled=!back.length;$('redo').disabled=!forward.length;$('title').textContent=displayTitle(tree);document.title=displayTitle(tree)+' · Arrels';
+$('summary').textContent=personCount(tree.people.length);
+$('legend').innerHTML=tree.labels.map((v,i)=>tree.people.some(p=>p.c===i)?'<button title="'+txt('colorTip')+'" data-color="'+i+'"><b class="dot" style="background:'+colors[i]+'"></b>'+esc(branchLabel(v,i))+'</button>':'').join('')+'<span class="couple"><svg width="23" height="16" viewBox="-20 -14 40 28">'+rings(0,0)+'</svg>'+txt('couple')+'</span>';
 ['--red','--leaf','--blue'].forEach((k,i)=>$('palette').style.setProperty(k,colors[i]))}
 function bounds(){if(!tree.people.length)return [0,0,1680,1010];
 let b=box;return [b.x-14,b.y-14,b.width+28,b.height+28]}
@@ -610,8 +868,8 @@ if(!joined()||!$('panel').hidden)return;
 direct=value;hideMenus();updateMode();draw();fit()}
 function updateMode(){
 $('familyMode').hidden=!joined();$('familyMode').setAttribute('aria-pressed',String(direct));
-$('familyText').textContent=direct?'Tota la família':'Línia directa';
-$('familyMode').title=direct?'Mostra tota la família':'Mostra els iaios, els avantpassats i la descendència amb les parelles';
+$('familyText').textContent=direct?txt('family'):txt('direct');$('familyMode').setAttribute('aria-label',$('familyText').textContent);
+$('familyMode').title=direct?txt('showFamily'):txt('showLine');
 $('goHome').hidden=!joined()}
 $('familyMode').onclick=()=>focusMode(!direct);
 $('goHome').onclick=()=>{
@@ -675,7 +933,7 @@ return out+overlay}
 
 const ctx=document.createElement('canvas').getContext('2d');
 function year(s){return (s.match(/\d{4}/)||[s])[0].slice(0,12)}
-function years(p){return p.b&&p.d?year(p.b)+' – '+year(p.d):p.b?'n. '+year(p.b):p.d?'† '+year(p.d):''}
+function years(p){return p.b&&p.d?year(p.b)+' – '+year(p.d):p.b?txt('born')+year(p.b):p.d?'† '+year(p.d):''}
 let shown=new Map(),box,baseY=0;
 const metrics=new Map();
 function ink(hex){
@@ -695,7 +953,7 @@ else if(joined()&&[1,2,105,156,23,24,25,41].includes(p.id)){base=95;z*=1.2}
 let date=$('dates').checked?years(p):'',best=null;
 for(let width of [112,134,153,182,214,258,300]){
 let lines=[];
-for(let [s,sz,w] of [[p.n,24,700],[p.s,21,400]]){
+for(let [s,sz,w] of [[personText(p,'n'),24,700],[p.s,21,400]]){
 if(!s.trim())continue;let row='';
 for(let word of s.trim().split(/\s+/)){
 let cur=row?row+' '+word:word;
@@ -743,14 +1001,14 @@ baseY=0;if(tree.art)for(let id of [3,4,5,6]){let p=shown.get(id);if(p)baseY=Math
 }
 function person(p){
 let c=colors[p.c],{r,lines}=p;
-let out='<g class="person '+(p.id===sel?'on':'')+'" role="button" tabindex="0" aria-label="'+esc(full(p))+'" data-id="'+p.id+'" transform="translate('+pt(p.x,p.y)+')"><title>'+esc(full(p)+(p.q?' · Per revisar':'')+(p.place?' · '+p.place:''))+'</title><circle class="halo" r="'+(r+9)+'" fill="'+c+'" opacity="0"/><circle cy="4" r="'+(r+1)+'" fill="#60451a" opacity=".08"/><circle class="rim" r="'+r+'" fill="#fffdf7" stroke="'+c+'" stroke-width="3"/><circle r="'+(r-6)+'" fill="none" stroke="'+c+'" stroke-opacity=".43" stroke-width="1.25"/>';
+let out='<g class="person '+(p.id===sel?'on':'')+'" role="button" tabindex="0" aria-label="'+esc(full(p))+'" data-id="'+p.id+'" transform="translate('+pt(p.x,p.y)+')"><title>'+esc(full(p)+(p.q?' · '+txt('review'):'')+(p.place?' · '+p.place:''))+'</title><circle class="halo" r="'+(r+9)+'" fill="'+c+'" opacity="0"/><circle cy="4" r="'+(r+1)+'" fill="#60451a" opacity=".08"/><circle class="rim" r="'+r+'" fill="#fffdf7" stroke="'+c+'" stroke-width="3"/><circle r="'+(r-6)+'" fill="none" stroke="'+c+'" stroke-opacity=".43" stroke-width="1.25"/>';
 if(central(p.id))out+='<circle r="'+(r+7)+'" fill="none" stroke="#be923e" stroke-width="3"/><circle r="'+(r-13)+'" fill="none" stroke="#b48b39" stroke-width="1.5" opacity=".8"/>';
 for(const l of lines){
 out+='<text x="0" y="'+fmt(l.baseline)+'" text-anchor="middle" fill="'+(l.date?ink(c):'#292c2a')+'" font-family="'+l.family+'" font-size="'+l.size+'" font-weight="'+l.weight+'">'+esc(l.t)+'</text>'}
 if(lines.length<4&&lines[0].baseline-lines[0].size-19>-r+9)out+='<path d="M-16 '+fmt(lines[0].baseline-lines[0].size-10)+'h11l5-4 5 4h11l-11 1-5 3-5-3Z" fill="'+c+'" opacity=".62"/>';
 if(p.q&&$('marks').checked)out+='<g transform="translate('+pt(r*.708,-r*.708)+')"><circle r="13" fill="#fff0c7" stroke="#b48b39" stroke-width="1.6"/><text y="6" text-anchor="middle" font-family="DM,sans-serif" font-size="17" font-weight="700" fill="#805719">?</text></g>';
 return out+'</g>'}
-function draw(){layout();drawing.innerHTML=branches()+[...shown.values()].map(person).join('')+(!tree.people.length?'<text x="840" y="500" font-family="Lora,serif" text-anchor="middle" font-size="36" fill="#245746">'+esc(tr().empty)+'</text>':'');box=drawing.getBBox()}
+function draw(){layout();drawing.innerHTML=branches()+[...shown.values()].map(person).join('')+(!tree.people.length?'<text x="840" y="500" font-family="Lora,serif" text-anchor="middle" font-size="36" fill="#245746">'+esc(txt('empty'))+'</text>':'');box=drawing.getBBox()}
 let pointers=new Map(),drag=null,pinch=null;
 function pos(e){let r=board.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top}}
 function both(){let [a,b]=pointers.values();return {x:(a.x+b.x)/2,y:(a.y+b.y)/2,d:Math.hypot(a.x-b.x,a.y-b.y)||1}}
@@ -779,7 +1037,7 @@ $('plus').onclick=()=>zoom(scale*1.25);$('minus').onclick=()=>zoom(scale/1.25);$
 window.onresize=()=>{if($('panel').hidden)fit()};
 function undo(redo=false){if(!$('panel').hidden)return;let a=redo?forward:back,b=redo?back:forward;if(!a.length)return;b.push(tree);tree=a.pop();refresh();fit()}
 $('undo').onclick=()=>undo();$('redo').onclick=()=>undo(true);
-function msg(title,html,yes='D’acord',no='Cancel·la'){
+function msg(title,html,yes=txt('confirm'),no=txt('cancel')){
 return new Promise(resolve=>{let m=$('modal');$('dialogTitle').textContent=title;$('body').innerHTML=html;$('yes').textContent=yes;$('no').hidden=!no;$('no').textContent=no||'';m.returnValue='';m.onclose=()=>resolve(m.returnValue==='yes');m.showModal()})}
 function hideMenus(){for(let k of ['fileMenu','viewMenu','results'])$(k).hidden=true;$('searchBox').classList.remove('open')}
 function toggle(id){let closed=$(id).hidden;hideMenus();$(id).hidden=!closed}
@@ -794,44 +1052,44 @@ const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 let onlyPending=false;
 function search(pending=false){
 onlyPending=pending;hideMenus();$('searchBox').classList.add('open');$('results').hidden=false;
-let q=norm($('query').value.trim()),a=tree.people.filter(p=>(!pending||p.q)&&norm([full(p),p.place,p.b,p.d,p.note].join(' ')).includes(q)).sort((a,b)=>full(a).localeCompare(full(b),'ca'));
-$('results').innerHTML='<div class="cap">'+(pending?'Per revisar':'Familiars')+' · '+a.length+'</div>'+a.map(p=>'<button data-find="'+p.id+'"><b class="dot" style="background:'+colors[p.c]+'"></b><span>'+esc(full(p))+'<small>'+esc([years(p),p.place,p.q?'Per revisar':''].filter(Boolean).join(' · '))+'</small></span></button>').join('')+(!a.length?'<p class="note" style="padding:8px">No hi ha cap coincidència.</p>':'')}
+let q=norm($('query').value.trim()),a=tree.people.filter(p=>(!pending||p.q)&&norm([full(p),p.place,p.b,p.d,personText(p,'note')].join(' ')).includes(q)).sort((a,b)=>full(a).localeCompare(full(b),language));
+$('results').innerHTML='<div class="cap">'+(pending?txt('review'):txt('relatives'))+' · '+a.length+'</div>'+a.map(p=>'<button data-find="'+p.id+'"><b class="dot" style="background:'+colors[p.c]+'"></b><span>'+esc(full(p))+'<small>'+esc([years(p),p.place,p.q?txt('review'):''].filter(Boolean).join(' · '))+'</small></span></button>').join('')+(!a.length?'<p class="note" style="padding:8px">'+txt('noResults')+'</p>':'')}
 $('query').oninput=()=>search(onlyPending);
 $('searchBox').onclick=e=>{let btn=e.target.closest('[data-find]');if(btn){hideMenus();$('query').value='';openEdit(+btn.dataset.find,true)}else{if($('results').hidden)search();$('query').focus()}};
 $('query').onkeydown=e=>{if(e.key==='Enter')$('results').querySelector('button')?.click()};
-function list(pend){if(!$('panel').hidden){toast('Guarda o tanca la fitxa abans de buscar.');return}$('query').value='';search(pend);$('query').focus()}
+function list(pend){if(!$('panel').hidden){toast(txt('closeBeforeSearch'));return}$('query').value='';search(pend);$('query').focus()}
 $('all').onclick=()=>list(false);$('pending').onclick=()=>list(true);
-$('help').onclick=()=>msg(tr().helpTitle,tr().welcome+'<p><b>'+tr().add+'</b> obri una fitxa nova. Relaciona cada familiar amb els seus pares, parella o fills. El nom i el color de les branques es poden ajustar després en <b>'+tr().colors+'</b>.</p>',tr().ok,'');
+$('help').onclick=()=>msg(txt('helpTitle'),txt('welcome')+txt('helpText'),txt('ok'),'');
 
-const rels={child:'Fill o filla',parent:'Pare o mare',pair:'Parella',sib:'Germà o germana',other:'Vincle per concretar'};
+const rels=['child','parent','pair','sib','other'];
 function direction(l,id){return l[2]==='child'&&id===l[0]?'parent':l[2]}
 function edge(id,ref,rel){return rel==='parent'?[id,ref,'child']:[ref,id,rel]}
 function relationInputs(prefix,ref,rel,excl=[]){
-let options=tree.people.filter(p=>!excl.includes(p.id)).sort((a,b)=>full(a).localeCompare(full(b),'ca'));
+let options=tree.people.filter(p=>!excl.includes(p.id)).sort((a,b)=>full(a).localeCompare(full(b),language));
 if(!options.length)return '';
-return '<label>Parentiu de la fitxa que edites<select id="'+prefix+'kind">'+Object.entries(rels).map(([k,v])=>'<option value="'+k+'" '+(rel===k?'selected':'')+'>'+v+' de</option>').join('')+'</select></label><label>Familiar de referència<select id="'+prefix+'ref">'+options.map(p=>'<option value="'+p.id+'" '+(ref===p.id?'selected':'')+'>'+esc(full(p)+(p.b?' · '+p.b:''))+'</option>').join('')+'</select></label><div id="'+prefix+'more"></div>'}
+return '<label>'+txt('relationship')+'<select id="'+prefix+'kind">'+rels.map(k=>'<option value="'+k+'" '+(rel===k?'selected':'')+'>'+txt(k)+'</option>').join('')+'</select></label><label>'+txt('relative')+'<select id="'+prefix+'ref">'+options.map(p=>'<option value="'+p.id+'" '+(ref===p.id?'selected':'')+'>'+esc(full(p)+(p.b?' · '+p.b:''))+'</option>').join('')+'</select></label><div id="'+prefix+'more"></div>'}
 function partnerOption(prefix){
 let box=$(prefix+'more');if(!box)return;
 let ref=+$(prefix+'ref').value,ps=tree.links.filter(l=>l[2]==='pair'&&l.slice(0,2).includes(ref)).map(l=>get(l[0]===ref?l[1]:l[0])).filter(p=>p.id!==edit.id);
-box.innerHTML=$(prefix+'kind').value==='child'&&ps.length?'<label>Altre progenitor<select id="'+prefix+'second"><option value="">Sense especificar</option>'+ps.map(p=>'<option value="'+p.id+'">'+esc(full(p))+'</option>').join('')+'</select></label>':'';if($(prefix+'second'))$(prefix+'second').onchange=()=>branchEvents()}
+box.innerHTML=$(prefix+'kind').value==='child'&&ps.length?'<label>'+txt('second')+'<select id="'+prefix+'second"><option value="">'+txt('unspecified')+'</option>'+ps.map(p=>'<option value="'+p.id+'">'+esc(full(p))+'</option>').join('')+'</select></label>':'';if($(prefix+'second'))$(prefix+'second').onchange=()=>branchEvents()}
 function checkLinks(arr){
 let next=new Map(),seen=new Set();for(let [a,b,k] of arr){
-let key=[Math.min(a,b),Math.max(a,b)].join('-');if(seen.has(key)||a===b)return 'Ja hi ha un vincle entre estes dos persones.';seen.add(key);
+let key=[Math.min(a,b),Math.max(a,b)].join('-');if(seen.has(key)||a===b)return txt('duplicate');seen.add(key);
 if(k!=='child')continue;
 if(!next.has(a))next.set(a,[]);next.get(a).push(b)}
 let visited=new Set(),stack=new Set();
 function test(id){if(stack.has(id))return true;if(visited.has(id))return false;
 stack.add(id);visited.add(id);if((next.get(id)||[]).some(test))return true;stack.delete(id);return false}
-if([...next.keys()].some(test))return 'El vincle faria que una persona fora avantpassada d’ella mateixa.';return ''}
+if([...next.keys()].some(test))return txt('cycle');return ''}
 function newEdges(prefix){
 if(!$(prefix+'ref'))return [];
 let a=[edge(edit.id,+$(prefix+'ref').value,$(prefix+'kind').value)];
 if(+$(prefix+'second')?.value)a.push(edge(edit.id,+$(prefix+'second').value,'child'));return a}
 function showLinks(){
 let id=edit.id,excl=[id],connections=edit.links.filter(l=>l[0]===id||l[1]===id);
-$('connections').innerHTML=connections.map(l=>{let p=get(l[0]===id?l[1]:l[0]);excl.push(p.id);return '<div class="row"><button type="button" class="flex" data-jump="'+p.id+'"><span><small>'+rels[direction(l,p.id)]+'</small><br>'+esc(full(p))+'</span></button><button type="button" class="icon warn" title="Desvincula" aria-label="Desvincula" data-unlink="'+p.id+'">'+icon('x')+'</button></div>'}).join('')+
-'<button type="button" class="line" style="width:100%;margin:14px 0 8px" id="relative">'+icon('plus')+'Afegir un familiar nou</button>'+
-(excl.length<tree.people.length?'<button type="button" id="connect" style="width:100%">Vincula una fitxa existent</button><div id="connectForm" hidden>'+relationInputs('ex',0,'child',excl)+'<button type="button" class="line" id="attach">Aplica el vincle</button></div>':'');
+$('connections').innerHTML=connections.map(l=>{let p=get(l[0]===id?l[1]:l[0]);excl.push(p.id);return '<div class="row"><button type="button" class="flex" data-jump="'+p.id+'"><span><small>'+txt(direction(l,p.id))+'</small><br>'+esc(full(p))+'</span></button><button type="button" class="icon warn" title="'+txt('unlink')+'" aria-label="'+txt('unlink')+'" data-unlink="'+p.id+'">'+icon('x')+'</button></div>'}).join('')+
+'<button type="button" class="line" style="width:100%;margin:14px 0 8px" id="relative">'+icon('plus')+txt('addRelative')+'</button>'+
+(excl.length<tree.people.length?'<button type="button" id="connect" style="width:100%">'+txt('connect')+'</button><div id="connectForm" hidden>'+relationInputs('ex',0,'child',excl)+'<button type="button" class="line" id="attach">'+txt('attach')+'</button></div>':'');
 $('connections').querySelectorAll('[data-jump]').forEach(btn=>btn.onclick=async()=>{if(await canClose())openEdit(+btn.dataset.jump,true)});
 $('connections').querySelectorAll('[data-unlink]').forEach(btn=>btn.onclick=()=>{edit.links=edit.links.filter(l=>!(l.slice(0,2).includes(id)&&l.slice(0,2).includes(+btn.dataset.unlink)));dirty=true;showLinks()});
 $('relative').onclick=()=>{if(dirty&&!savePerson())return;openEdit(null,false,id)};
@@ -844,14 +1102,14 @@ if(direct&&id&&!shown.has(id)){direct=false;updateMode();draw();fit()}
 hideMenus();let p=get(id),isNew=!p,first=(joined()&&get(15))||tree.people[0];ref=ref||first?.id;
 document.querySelector('header').inert=true;sel=id;edit={id:id||Math.max(tree.art?34:tree.scheme==='iaios'?156:tree.scheme==='enguix'?56:0,...tree.people.map(p=>p.id))+1,isNew,links:copy(tree.links)};
 p=p||{n:'',s:'',b:'',d:'',place:'',note:'',ref:'',q:false,c:get(ref)?.c??0};
-$('panel').hidden=false;$('heading').textContent=isNew?'Afegir familiar':'Fitxa familiar';$('remove').hidden=isNew;$('submit').textContent=isNew?'Afig a l’arbre':'Guarda';
-let input=(k,name,ph='',len=80)=>'<label>'+name+'<input autocomplete="off" id="f_'+k+'" maxlength="'+len+'" placeholder="'+ph+'" value="'+esc(p[k])+'" '+(k==='n'?'required':'')+'></label>';
-$('fields').innerHTML=(isNew&&ref?relationInputs('new',ref,'child')+'<hr>':'')+input('n','Nom','Nom o malnom')+input('s','Cognoms')+
-'<div class="grid">'+input('b','Naixement','Any o data',32)+input('d','Defunció','Any o data',32)+'</div>'+input('place','Lloc de naixement')+
+$('panel').hidden=false;$('heading').textContent=isNew?txt('add'):txt('card');$('remove').hidden=isNew;$('submit').textContent=isNew?txt('insert'):txt('save');
+let input=(k,name,ph='',len=80)=>'<label>'+name+'<input autocomplete="off" id="f_'+k+'" maxlength="'+len+'" placeholder="'+ph+'" value="'+esc(personText(p,k))+'" '+(k==='n'?'required':'')+'></label>';
+$('fields').innerHTML=(isNew&&ref?relationInputs('new',ref,'child')+'<hr>':'')+input('n',txt('name'),txt('nameHint'))+input('s',txt('surname'))+
+'<div class="grid">'+input('b',txt('birth'),txt('dateHint'),32)+input('d',txt('death'),txt('dateHint'),32)+'</div>'+input('place',txt('place'))+
 branchFields(p,isNew)+
-'<label class="check"><input id="f_q" type="checkbox" '+(p.q?'checked':'')+'>Pendent de revisar</label>'+
-(!isNew?'<h3>Familiars vinculats</h3><div id="connections"></div>':'')+
-'<h3>Documentació</h3>'+input('ref','Font o referència','Arxiu, llibre, foli…',500)+'<label>Notes<textarea id="f_note" rows="4" placeholder="Records, malnoms, llocs on va viure…">'+esc(p.note)+'</textarea></label>';
+'<label class="check"><input id="f_q" type="checkbox" '+(p.q?'checked':'')+'>'+txt('flag')+'</label>'+
+(!isNew?'<h3>'+txt('linked')+'</h3><div id="connections"></div>':'')+
+'<h3>'+txt('docs')+'</h3>'+input('ref',txt('reference'),txt('sourceHint'),500)+'<label>'+txt('notes')+'<textarea id="f_note" rows="4" placeholder="'+txt('notesHint')+'">'+esc(personText(p,'note'))+'</textarea></label>';
 branchEvents();if(!isNew)showLinks();else if(ref){partnerOption('new');$('newkind').onchange=()=>partnerOption('new');$('newref').onchange=()=>{partnerOption('new');$('f_c').value=get($('newref').value).c;branchEvents()}}
 $('fields').scrollTop=0;dirty=false;draw();
 if(!isNew)p=shown.get(p.id)||p;if(focus)center(p,true);
@@ -867,26 +1125,30 @@ if(tree.people.every(q=>Math.hypot(q.x-x,q.y-y)>178))return {x,y}}}
 function savePerson(){
 if(!$('panel').reportValidity())return false;
 let p={id:edit.id,c:+$('f_c').value,q:$('f_q').checked};
-for(let k of ['n','s','b','d','place','ref','note'])p[k]=$('f_'+k).value.trim();
-if(!p.n){toast('Escriu el nom.');$('f_n').focus();return false}
+const old=get(p.id);
+for(let k of ['n','s','b','d','place','ref','note']){
+  const value=$('f_'+k).value;
+  p[k]=old&&value===personText(old,k)?old[k]:value.trim()
+}
+if(!p.n){toast(txt('enterName'));$('f_n').focus();return false}
 let arr=edit.links.concat(edit.isNew?newEdges('new'):[]);
 if($('connectForm')&&!$('connectForm').hidden)arr.push(...newEdges('ex'));
 let error=checkLinks(arr);if(error){toast(error);return false}
-const old=get(p.id),changedName=!old||['n','s','b','d'].some(k=>old[k]!==p[k]);
+const changedName=!old||['n','s','b','d'].some(k=>old[k]!==p[k]);
 const members=targets(edit.id,arr,$('scope')?.value);
-if(p.c===-1&&!$('sectionName').value.trim()){toast('Posa un nom a la branca.');return false}
+if(p.c===-1&&!$('sectionName').value.trim()){toast(txt('enterBranch'));return false}
 record();
 if(edit.isNew&&$('newkind')?.value==='child'&&p.c!==-1){let autoName=branchNameFromLinks(arr,p.id);if(autoName){let autoIndex=tree.labels.indexOf(autoName);if(autoIndex<0){autoIndex=tree.labels.length;tree.labels.push(autoName);tree.colors.push(nextBranchColor())}p.c=autoIndex}}
 if(p.c===-1){p.c=tree.colors.length;tree.labels.push($('sectionName').value.trim());tree.colors.push($('sectionHue').value)}
 for(let q of tree.people)if(members.has(q.id))q.c=p.c;
 if(edit.isNew){Object.assign(p,position($('newref')?.value,$('newkind')?.value));tree.people.push(p)}else Object.assign(get(p.id),p);
-tree.links=arr;let added=edit.isNew;if(direct&&!familySet().has(p.id))direct=false;closePanel();refresh();if(added||tree.auto&&changedName)fit();if(added){toast('Familiar afegit. Arrossega el cercle per a col·locar-lo.')}else toast('Fitxa actualitzada');return true}
+tree.links=arr;let added=edit.isNew;if(direct&&!familySet().has(p.id))direct=false;closePanel();refresh();if(added||tree.auto&&changedName)fit();if(added){toast(txt('added'))}else toast(txt('updated'));return true}
 $('panel').onsubmit=e=>{e.preventDefault();savePerson()};
-async function canClose(){return !dirty||await msg('Descartem els canvis?','<p>La fitxa té canvis sense guardar.</p>','Descarta','Continua editant')}
+async function canClose(){return !dirty||await msg(txt('discardTitle'),'<p>'+txt('unsaved')+'</p>',txt('discard'),txt('editMore'))}
 function closePanel(){if(edit?.oldView){[tx,ty,scale]=edit.oldView;transform()}document.querySelector('header').inert=false;edit=null;dirty=false;sel=null;$('panel').hidden=true;$('fields').innerHTML='';draw()}
 $('close').onclick=$('cancel').onclick=async()=>{if(await canClose())closePanel()};
 $('remove').onclick=async()=>{
-let id=edit.id;if(!await msg('Elimina la fitxa','<p>Vols llevar de l’arbre <b>'+esc(full(get(id)))+'</b> i els seus vincles? La resta de familiars es conservaran.</p>','Elimina'))return;
+let id=edit.id;if(!await msg(txt('remove'),'<p>'+txt('removeText',esc(full(get(id))))+'</p>',txt('delete')))return;
 record();tree.people=tree.people.filter(p=>p.id!==id);tree.links=tree.links.filter(l=>l[0]!==id&&l[1]!==id);if(!tree.people.length){tree.art=false;delete tree.scheme;}closePanel();refresh();fit()};
 $('add').onclick=()=>openEdit();
 const more=['#267b88','#934771','#92562d','#4d5a9a','#587338','#a04053','#926a12','#335872'];
@@ -907,66 +1169,69 @@ let parents=[];let ref=$('newref')?.value,kind=$('newkind')?.value;
 if(ref){let p=get(+ref);if(p)parents.push(p)}
 if(kind==='child'&&+$('newsecond')?.value){let p=get(+$('newsecond').value);if(p)parents.push(p)}
 if(!parents.length&&$('f_s')?.value)parents=[{s:$('f_s').value}];
-let names=[...new Set(parents.map(firstSurname).filter(Boolean))];return names.join('-')||'Nova branca'}
+let names=[...new Set(parents.map(firstSurname).filter(Boolean))];return names.join('-')||txt('newBranch')}
 function nextBranchColor(){return more[(tree.colors.length-6)%more.length]}
 function branchFields(p,isNew){
-return '<label for="f_c" style="margin:3px 0">Branca</label><div class="branchBar"><b class="dot" id="sampleCol"></b><select id="f_c">'+tree.labels.map((v,i)=>'<option value="'+i+'" '+(i===p.c?'selected':'')+'>'+esc(v)+'</option>').join('')+(colors.length<128?'<option value="-1">＋ Branca nova…</option>':'')+'</select></div>'+
-'<div id="newBranch" hidden><label>Nom de la branca<input id="sectionName" maxlength="32" placeholder="Primer cognom dels progenitors"></label><div class="branchBar"><label for="sectionHue">Color de la branca</label><input class="chip" type="color" id="sectionHue" value="'+nextBranchColor()+'"></div><small class="note">El nom es proposa a partir dels primers cognoms dels progenitors; el pots editar.</small></div>'+ 
-(isNew?'':'<div id="paintScope"><label style="margin-bottom:5px">Aplica la branca a<select id="scope"><option value="one">Només esta persona</option><option value="desc">Esta persona i la descendència</option><option value="all">També les parelles de tots ells</option></select></label><div id="paintCount"></div></div>')}
+return '<label for="f_c" style="margin:3px 0">'+txt('branch')+'</label><div class="branchBar"><b class="dot" id="sampleCol"></b><select id="f_c">'+tree.labels.map((v,i)=>'<option value="'+i+'" '+(i===p.c?'selected':'')+'>'+esc(branchLabel(v,i))+'</option>').join('')+(colors.length<128?'<option value="-1">＋ '+txt('newBranch')+'…</option>':'')+'</select></div>'+
+'<div id="newBranch" hidden><label>'+txt('branchName')+'<input id="sectionName" maxlength="32" placeholder="'+txt('branchHint')+'"></label><div class="branchBar"><label for="sectionHue">'+txt('branchColor')+'</label><input class="chip" type="color" id="sectionHue" value="'+nextBranchColor()+'"></div><small class="note">'+txt('suggestion')+'</small></div>'+
+(isNew?'':'<div id="paintScope"><label style="margin-bottom:5px">'+txt('applyTo')+'<select id="scope"><option value="one">'+txt('onlyOne')+'</option><option value="desc">'+txt('descendants')+'</option><option value="all">'+txt('withPartners')+'</option></select></label><div id="paintCount"></div></div>')}
 function branchEvents(){
 function update(){
 let idx=+$('f_c').value,custom=idx===-1;
-$('newBranch').hidden=!custom;$('sectionName').required=custom;
+$('newBranch').hidden=!custom;$('sectionName').required=custom;if(!custom)$('sectionName').setCustomValidity('');
 $('sectionName').dataset.manual=$('sectionName').dataset.manual||'0';
 if(custom&&$('sectionName').dataset.manual!=='1')$('sectionName').value=suggestedBranchName();
 if(custom&&!$('sectionHue').dataset.touched)$('sectionHue').value=nextBranchColor();
 $('sampleCol').style.background=custom?$('sectionHue').value:colors[idx];
 if($('scope')){
 let ids=targets(edit.id,edit.links,$('scope').value);
-$('paintCount').textContent=ids.size>1?'Canviarà la branca de '+ids.size+' persones.':''
+$('paintCount').textContent=ids.size>1?txt('countChange',ids.size):''
 }}
 $('f_c').onchange=update;$('sectionHue').oninput=()=>{$('sectionHue').dataset.touched='1';update()};
 if($('sectionName'))$('sectionName').oninput=()=>{$('sectionName').dataset.manual='1'};
 for(let id of ['f_s','newref','newkind','newsecond'])if($(id))$(id).oninput=$(id).onchange=()=>{if($('f_c').value==='-1'&&$('sectionName').dataset.manual!=='1')update()};
 if($('scope'))$('scope').onchange=update;update()}
 async function managePaint(active=-1){
-if(!$('panel').hidden){toast('Guarda o tanca la fitxa per a editar els colors.');return}
+if(!$('panel').hidden){toast(txt('closeBeforeColors'));return}
 hideMenus();
 let entries=tree.labels.map((s,i)=>[s,colors[i]]),items=tree.labels.map((v,i)=>tree.people.filter(p=>p.c===i).length);
-let choice=msg('Colors i branques','<label>Títol de l’arbre<input required id="newTitle" maxlength="70" value="'+esc(tree.title)+'"></label><p class="note">Prem un color per a canviar-lo en tota la branca. Pots editar també el nom.</p><div id="paints"></div><div class="paletteBar"><button type="button" class="line" id="more">'+icon('plus')+'Branca nova</button><button type="button" id="restoreColors">Colors inicials</button></div>','Guarda');
+let choice=msg(txt('colorsTitle'),'<label>'+txt('treeTitle')+'<input required id="newTitle" maxlength="70" value="'+esc(displayTitle(tree))+'"></label><p class="note">'+txt('paintHelp')+'</p><div id="paints"></div><div class="paletteBar"><button type="button" class="line" id="more">'+icon('plus')+txt('newBranch')+'</button><button type="button" id="restoreColors">'+txt('restoreColors')+'</button></div>',txt('save'));
 let container=$('paints');
 function row(i){
 let [v,c]=entries[i];
-container.insertAdjacentHTML('beforeend','<div class="paint '+(active===i?'active':'')+'"><input type="color" id="hue'+i+'" title="Color de la branca '+(i+1)+'" aria-label="Color de la branca '+(i+1)+'" value="'+c+'"><input aria-label="Nom de la branca '+(i+1)+'" id="lab'+i+'" required maxlength="32" value="'+esc(v)+'"><small>'+(items[i]||0)+' pers.</small></div>');
+container.insertAdjacentHTML('beforeend','<div class="paint '+(active===i?'active':'')+'"><input type="color" id="hue'+i+'" title="'+txt('branchColor')+' '+(i+1)+'" aria-label="'+txt('branchColor')+' '+(i+1)+'" value="'+c+'"><input aria-label="'+txt('branchName')+' '+(i+1)+'" id="lab'+i+'" required maxlength="32" value="'+esc(branchLabel(v,i))+'"><small title="'+personCount(items[i]||0)+'">'+(items[i]||0)+' pers.</small></div>');
 $('hue'+i).oninput=()=>{colors=entries.map((a,j)=>$('hue'+j).value);draw()}}
 entries.forEach((v,i)=>row(i));
 if(active!==-1)$('hue'+active).scrollIntoView({block:'nearest'});
 $('more').disabled=entries.length>=128;
-$('more').onclick=()=>{let i=entries.length;entries.push(['Branca '+(i+1),more[(i-6)%more.length]]);row(i);$('lab'+i).select();$('lab'+i).focus();$('lab'+i).scrollIntoView({block:'nearest'});$('more').disabled=entries.length>=128};
+$('more').onclick=()=>{let i=entries.length;entries.push([messages.numberedBranch[0].replace('{0}',i+1),more[(i-6)%more.length]]);row(i);$('lab'+i).select();$('lab'+i).focus();$('lab'+i).scrollIntoView({block:'nearest'});$('more').disabled=entries.length>=128};
 $('restoreColors').onclick=()=>{entries.forEach((v,i)=>$('hue'+i).value=originalColors[i]||more[(i-6)%more.length]);$('hue0').oninput()};
 if(await choice){
-record();tree.title=$('newTitle').value.trim()||tree.title;
-tree.labels=entries.map((t,i)=>$('lab'+i).value.trim()||t[0]);
-tree.colors=entries.map((t,i)=>$('hue'+i).value);refresh();toast('Colors i branques guardats')
+record();let title=$('newTitle').value.trim();if(title&&title!==displayTitle(tree))tree.title=title;
+tree.labels=entries.map(([value],i)=>{
+  const label=$('lab'+i).value.trim();
+  return label&&label!==branchLabel(value,i)?label:value
+});
+tree.colors=entries.map((t,i)=>$('hue'+i).value);refresh();toast(txt('colorsSaved'))
 }else{colors=tree.colors;draw()}}
 $('rename').onclick=$('palette').onclick=()=>managePaint();
 $('legend').onclick=e=>{let b=e.target.closest('[data-color]');if(b)managePaint(+b.dataset.color)};
 function download(data,type,ext,all=false){
-let url=URL.createObjectURL(new Blob([data],{type})),a=document.createElement('a');a.href=url;a.download=((all?'Arrels':tree.title).replace(/[^\p{L}\p{N}-]/gu,'-')||'Arrels')+'-'+new Date().toISOString().slice(0,10)+'.'+ext;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),20000)}
+let url=URL.createObjectURL(new Blob([data],{type})),a=document.createElement('a');a.href=url;a.download=((all?'Arrels':displayTitle(tree)).replace(/[^\p{L}\p{N}-]/gu,'-')||'Arrels')+'-'+new Date().toISOString().slice(0,10)+'.'+ext;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),20000)}
 $('backup').onclick=()=>download(JSON.stringify(book,null,2),'application/json','json',true);
 $('single').onclick=()=>download(JSON.stringify(tree,null,2),'application/json','json');
 $('portable').onclick=()=>{
 let s=JSON.stringify({...book,uid:Date.now().toString(36)}).replace(/</g,'\\u003c');
-let html='<!doctype html>\n'+source.replace(/(<script id="seed"[^>]*>)[\s\S]*?(<\/script>)/,(_,a,b)=>a+s+b);
+let html='<!doctype html>\n'+source.replace(/<html lang="[^"]*"/,'<html lang="'+document.documentElement.lang+'"').replace(/(<script id="seed"[^>]*>)[\s\S]*?(<\/script>)/,(_,a,b)=>a+s+b);
 download(html,'text/html;charset=utf-8','html',true)};
 function art(){
 let [x,y,w,h]=bounds(),svg=board.cloneNode(true);svg.removeAttribute('id');svg.setAttribute('viewBox',[x,y-64,w,h+64].join(' '));svg.setAttribute('width',w);svg.setAttribute('height',h+64);svg.firstElementChild.removeAttribute('transform');svg.firstElementChild.removeAttribute('id');
-svg.insertAdjacentHTML('afterbegin','<rect x="'+x+'" y="'+(y-64)+'" width="'+w+'" height="'+(h+64)+'" fill="#fbf9f2"/><text text-anchor="middle" x="'+(x+w/2)+'" y="'+(y-18)+'" font-size="'+Math.min(36,w*1.6/tree.title.length)+'" font-family="Lora,serif" fill="#224738">'+esc(tree.title+(joined()&&direct?' · Línia directa':''))+'</text>');
+svg.insertAdjacentHTML('afterbegin','<rect x="'+x+'" y="'+(y-64)+'" width="'+w+'" height="'+(h+64)+'" fill="#fbf9f2"/><text text-anchor="middle" x="'+(x+w/2)+'" y="'+(y-18)+'" font-size="'+Math.min(36,w*1.6/displayTitle(tree).length)+'" font-family="Lora,serif" fill="#224738">'+esc(displayTitle(tree)+(joined()&&direct?' · '+txt('direct'):''))+'</text>');
 return svg}
 $('vector').onclick=()=>{let svg=art(),style=document.createElementNS('http://www.w3.org/2000/svg','style');style.textContent=document.querySelector('style').textContent.split(':root{')[0];svg.prepend(style);download(new XMLSerializer().serializeToString(svg),'image/svg+xml','svg')};
 $('paper').onclick=()=>{hideMenus();window.print()};
 window.onbeforeprint=()=>$('print').replaceChildren(art());window.onafterprint=()=>$('print').replaceChildren();
-async function replace(o,title){if(tree.people.length&&!await msg(title,'<p>Se substituirà l’arbre que tens obert. Pots desfer el canvi mentre estiga oberta la sessió.</p>','Continua'))return;record();tree=o;refresh();fit()}
+async function replace(o,title){if(tree.people.length&&!await msg(title,'<p>'+txt('resetText')+'</p>',txt('continue')))return;record();tree=o;refresh();fit()}
 $('load').onclick=()=>$('upload').click();
 $('upload').onchange=async e=>{
 let f=e.target.files[0];e.target.value='';if(!f)return;
@@ -974,17 +1239,21 @@ try{
 let o=JSON.parse(await f.text());
 if(o.format==='Arrels-3'){
 validateBook(o);
-if(!await msg('Recupera la còpia completa','<p>La còpia conté '+o.trees.length+' pestanyes. Se substituiran totes les pestanyes actuals i el seu historial de canvis. Guarda abans una còpia si vols conservar-les.</p>','Recupera'))return;
+if(!await msg(txt('restoreTitle'),'<p>'+txt('restoreText',o.trees.length)+'</p>',txt('restore')))return;
 book=o;direct=false;initSlots();refresh();fit()
 }else{
-validate(o);if(checkLinks(o.links))throw Error();appendTab(o);toast('Arbre obert en una pestanya nova.')
+validate(o);if(checkLinks(o.links))throw Error();appendTab(o);toast(txt('loaded'))
 }
-}catch{toast('No s’ha pogut obrir. Tria una còpia JSON vàlida d’Arrels.')}};
-$('new').onclick=async()=>{if(await msg('Pestanya nova','<label>Títol de l’arbre<input required maxlength="70" id="treeName" value="'+tr().newTree+'"></label>','Crea'))appendTab({title:$('treeName').value.trim()||'Arbre familiar',links:[],people:[],art:false,labels:['Roja','Verda','Morada','Blava','Ocre','Marró']})};
+}catch{toast(txt('invalid'))}};
+$('new').onclick=async()=>{
+  if(!await msg(txt('newTab'),'<label>'+txt('treeTitle')+'<input required maxlength="70" id="treeName" value="'+txt('newTree')+'"></label>',txt('create')))return;
+  const title=$('treeName').value.trim();
+  appendTab({title:title&&title!==txt('newTree')?title:messages.newTree[0],links:[],people:[],art:false,labels:labelKeys.slice(0,6).map(k=>messages[k][0])})
+};
 $('closeExtra').onclick=async()=>{
-let i=book.active;if(i<2||tree.scheme==='iaios'||!await msg('Lleva la pestanya','<p>Es llevarà «'+esc(tree.title)+'» amb les seues '+tree.people.length+' fitxes. Si vols guardar-les, cancel·la i tria «Guarda només este arbre» abans de continuar.</p>','Lleva la pestanya'))return;
+let i=book.active;if(i<2||tree.scheme==='iaios'||!await msg(txt('removeTab'),'<p>'+txt('removeTabText',esc(displayTitle(tree)),personCount(tree.people.length))+'</p>',txt('removeTab')))return;
 book.trees.splice(i,1);slots.splice(i,1);activate(i-1);refresh();fit()};
-$('reset').onclick=()=>replace(copy(slots[book.active].original),'Recupera la versió inicial d’esta pestanya');
+$('reset').onclick=()=>replace(copy(slots[book.active].original),txt('resetTitle'));
 document.addEventListener('keydown',e=>{
 if($('modal').open)return;
 if(e.key==='Escape'){hideMenus();$('query').blur();if(!$('panel').hidden)$('cancel').click();return}
@@ -992,5 +1261,6 @@ if(!$('panel').hidden||e.target.matches('input,textarea,select'))return;
 if(e.key==='/'){e.preventDefault();list(false)}
 if((e.ctrlKey||e.metaKey)&&['z','y','s'].includes(e.key.toLowerCase())){e.preventDefault();if(e.key==='s')$('backup').click();else undo(e.key==='y'||e.shiftKey)}});
 window.addEventListener('beforeunload',e=>{if(dirty||(!storageOK&&back.length)){e.preventDefault();e.returnValue=''}});
-applyLanguage();$('language').onchange=()=>{language=$('language').value;localStorage.setItem('arrels:v5:language',language);applyLanguage();refresh();fit();showWelcome()};refresh();fit();setTimeout(showWelcome,120);Promise.all([document.fonts.load('700 23px Lora'),document.fonts.load('400 20px Lora'),document.fonts.load('400 18px DM')]).then(()=>{metrics.clear();draw();fit()});
+applyLanguage();$('language').onchange=()=>changeLanguage($('language').value);
+refresh();fit();setTimeout(showWelcome,120);Promise.all([document.fonts.load('700 23px Lora'),document.fonts.load('400 20px Lora'),document.fonts.load('400 18px DM')]).then(()=>{metrics.clear();draw();fit()});
 </script></body></html>
